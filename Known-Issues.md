@@ -1,0 +1,5 @@
+# Camera permission blocked by screen overlay on Android 6.x
+
+On devices running Android 6.x, the first time you iProov the user will be prompted to `Allow iProov to take pictures and record video`. If the user is running an app with an active Screen Overlay (for example, the Facebook Messenger "Chat Heads" feature), then on tapping `Allow` an additional prompt will notify that `To change this permission setting, you first have to turn off the screen overlay from Settings > Apps`. This second prompt includes a link to `Open Settings`, from where the user will have to disable the active overlay, before returning to iProov and trying again. Alternatively, the user may be able to simply dismiss the overlay, for example in the case of Facebook Messenger they can dismiss this by dragging the Chat Heads icon.
+
+This is not a bug, simply an unfortunate bit of UX on the part of Android itself, which has been changed in versions 7+.
