@@ -14,6 +14,8 @@ Also, ensure the following is present in your app's AndroidManifest.xml, inside 
 
 If this does not resolve the issue, try downloading the IProov demo application from https://play.google.com/store/apps/details?id=com.iproov - that will ensure the required dependencies are updated.
 
+If the IProov demo displays the same issue, please try locating the Google Play Services app from your device settings, and clear all data (not just the cache, but all data to do with Google Play Services). Then re-launch the app on Wifi and begin IProoving - after a few minutes the required dependencies should be re-downloaded and the "starting detector" message will clear.
+
 # Camera permission blocked by screen overlay on Android 6.x
 
 On devices running Android 6.x, the first time you iProov the user will be prompted to `Allow iProov to take pictures and record video`. If the user is running an app with an active Screen Overlay (for example, the Facebook Messenger "Chat Heads" feature), then on tapping `Allow` an additional prompt will notify that `To change this permission setting, you first have to turn off the screen overlay from Settings > Apps`. This second prompt includes a link to `Open Settings`, from where the user will have to disable the active overlay, before returning to iProov and trying again. Alternatively, the user may be able to simply dismiss the overlay, for example in the case of Facebook Messenger they can dismiss this by dragging the Chat Heads icon.
