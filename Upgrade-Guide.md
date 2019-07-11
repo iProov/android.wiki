@@ -19,7 +19,7 @@ For convenience, and certainly NOT for production, we provide [sample client api
 
 #### Launching
 
-Note that if you are using Kotlin then the ["Waterloo Bank" sample app](https://github.com/iProov/android/tree/master/waterloo-bank) demonstrates both Java and Kotlin for to compare and contrast.
+Note that if you are using Kotlin then the ["Waterloo Bank" sample app](https://github.com/iProov/android/tree/master/waterloo-bank) demonstrates both Java and Kotlin for you to compare and contrast.
 
 ##### Old Method (v4.4.0)
 
@@ -36,11 +36,10 @@ startActivityForResult(i, 0);
 
 ```java
 IProov.Options options = new IProov.Options()
-	.setAutostart(true);
 	.setLogoImage(R.mipmap.ic_launcher);
 	.setBoldFont("Merriweather-Bold.ttf");
 
-IProov.getIProovConnection(actvity).launch(options, token, new IProov.IProovCaptureListener() {
+IProov.getIProovConnection(activity).launch(options, token, new IProov.IProovCaptureListener() {
     @Override public void onSuccess(String token) {    }
     @Override public void onFailure(String reason, String feedback) {    }
     @Override public void onProgressUpdate(String message, double progress) {    }
@@ -58,9 +57,9 @@ Required
 
 Optional
 
-+ `boolean autoStart = false;`  enable it by default, and rename it to autoStartDisabled
-+ `String localeOverride = "";`  rename it to simply "locale"
-+ `boolean messageDisabled = false;`  remove this option, and replace with "title" which is string which can be passed in to override the message
++ `boolean autoStart = false;`
++ `String localeOverride = "";`
++ `boolean messageDisabled = false;`
 + `boolean pinningDisabled = false;`
 + `int[] certificateFiles;`
 + `int startingBackgroundColor;`
