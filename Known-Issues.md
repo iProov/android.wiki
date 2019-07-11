@@ -1,4 +1,8 @@
-# Face oval remains grey with "Starting detector..." feedback message
+# Android SDK 5.0.0-beta
+
+Currently, no known issues. CLux is disabled for the beta.
+
+# Face oval remains grey with "Starting detector..." feedback message on Android SDk 4.4.0
 
 One of the initial face detection steps makes use of Google Vision face detection, which may require additional Google Play Services assets to be downloaded from the Play store. In real-world use, these will be fetched seamlessly where not already present on the device - usually during app installation itself, or if not this will happen the first time iProov is run. However in testing, running over USB can cause this installation step to be bypassed, meaning the required assets are never downloaded. To fix this, navigate to the Google Play Store app on any affected device while connected to WiFi and power, and perform any updates available (especially any related to Google Play Services).
 
