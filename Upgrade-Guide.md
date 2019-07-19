@@ -34,38 +34,57 @@ startActivityForResult(i, 0);
 
 ##### New Method (v5.0.0)
 
+Note the new hierarchical structure of the options.
+
 ```java
 IProov.Options options = new IProov.Options()
-	.setLogoImage(R.mipmap.ic_launcher);
-	.setBoldFont("Merriweather-Bold.ttf");
+	.ui.setLogoImage(R.mipmap.ic_launcher);
+	.ui.setBoldFont("Merriweather-Bold.ttf");
 
 IProov.getIProovConnection(activity).launch(options, token, new IProov.IProovCaptureListener() {
-    @Override public void onSuccess(String token) {    }
-    @Override public void onFailure(String reason, String feedback) {    }
-    @Override public void onProgressUpdate(String message, double progress) {    }
-    @Override public void onError(IProovException e) {    }
-    @Override public void log(String title, String message) {    }
+    @Override public void onSuccess(String token) {
+        // Successfully registered (enrol) or iProoved (verify)
+    }
+    @Override public void onFailure(String reason, String feedback) {
+        // Failed to registered (enrol) or iProoved (verify)
+        // This is usually due to lighting conditions or face movement
+    }
+    @Override public void onCanceled() {
+        // The user hit back or home and cancelled the scan
+    }
+    @Override public void onProgressUpdate(String message, double progress) {
+        // Scanning is in progress, providing a message/prompt/title for the user and a value 0.0 to 1.0 indicating how far through the process we are
+    }
+    @Override public void onError(IProovException e) {
+        // An unrecoverable error occurred e.g. network problems. See IProovException.Reason.
+    }
 });
 
+```
+
+Alternative with streaming URL (here showing with the default that is used when not provided as shown above) ...
+
+```java
+IProov.getIProovConnection(activity).launch("https://eu.rp.secure.iproov.me", options, token, new IProov.IProovCaptureListener() {
+	...
+}
 ```
 
 ##### Old Options (v4.4.0)
 
 Required
 
-+ `String baseURL;`
++ `String baseURL;` - removed and added as an optional parameter to a connection
 
 Optional
 
 + `boolean autoStart = false;`
 + `String localeOverride = "";`
 + `boolean messageDisabled = false;`
-+ `boolean pinningDisabled = false;`
-+ `int[] certificateFiles;`
 + `int startingBackgroundColor;`
 + `int startingEdgeColor;`
-+ `int lowLightBackgroundColor;`
-+ `int lowLightEdgeColor;`
++ `int lowLightBackgroundColor;` - removed
++ `int lowLightEdgeColor;` - removed
 + `boolean enableScreenshots;`
 + `boolean enableRemoteLogging;` - removed
 + `String regularFont;`
@@ -75,43 +94,50 @@ Optional
 + `int notReadyOvalColor;`
 + `int readyOvalColor;`
 + `int logoImage;`
-+ `int notificationImage;` -- what is this?
-+ `String notificationTitle;` -- what is this?
++ `int notificationImage;`
++ `String notificationTitle;`
 + `String pushToken;` - removed
+
++ `boolean pinningDisabled = false;`
++ `int[] certificateFiles;`
+
 + `int maxPitchAngle;`
 + `int maxYawAngle;`
 + `int maxRollAngle;`
 
 ### New Options (v5.0.0)
 
-Required
-
-+ `String streamingURL;` - was called baseURL
-
 Optional
 
-+ `boolean autoStartDisabled = true;` - was called autoStart and defaulted false
+Under the ".ui" hierarchy:
++ `boolean autoStartDisabled = false;` - was called autoStart and inverted in meaning
 + `String locale = "";` - was called localeOverride
-+ `String title;` - replaces messageDisabled, allowing title (message) to be changed, otherwise set by system
-+ `boolean pinningDisabled = false;`
-+ `int[] certificateFiles;`
-+ `int startingBackgroundColor;`
-+ `int startingEdgeColor;`
-+ `int lowLightBackgroundColor;`
-+ `int lowLightEdgeColor;`
++ `String title;` - replaces messageDisabled, allowing title (message) to be changed, otherwise set by system if null
++ `int backgroundColor;` - was called startingBackgroundColor
++ `int lineColor;` - was called startingEdgeColor
 + `boolean enableScreenshots;`
 + `String regularFont;`
 + `String boldFont;`
-+ `int connectingOvalColor;`
-+ `int notReadyOvalColor;`
-+ `int readyOvalColor;`
++ `int loadingTintColor;` - was called connectingOvalColor
++ `int notReadyTintColor;` - was called notReadyOvalColor
++ `int readyTintColor;` - was called readyOvalColor
 + `int logoImage;`
-+ `int notificationImage;` -- what is this?
-+ `String notificationTitle;` -- what is this?
++ `int notificationImage;`
++ `String notificationTitle;`
+
+Under the ".network" hierarchy:
++ `boolean disableCertificatePinning = false;` - was called pinningDisabled
++ `int[] certificates;` - was called certificateFiles
+
+Under the ".capture" hierarchy:
 + `int maxPitchAngle;`
 + `int maxYawAngle;`
 + `int maxRollAngle;`
++ `boolean scanLineDisabled;` - new
 
+### Reason enum changes
+
+The following reasons no longer exist, because registration and enrollment are no longer in the SDK: `UNKNOWN_IDENTITY`, `ALREADY_ENROLLED`
 
 ### Upgrading from SDK v3.4.x
 

@@ -1,6 +1,6 @@
-# Android SDK 5.0.0-beta
+# Android SDK 5.0.0-beta1
 
-Currently, no known issues. CLux is disabled for the beta.
+Currently, no known issues. The new lighting detector is disabled for the beta, whilst data is gathered.
 
 # Face oval remains grey with "Starting detector..." feedback message on Android SDk 4.4.0
 
@@ -9,6 +9,7 @@ One of the initial face detection steps makes use of Google Vision face detectio
 If that doesn't work, please check that there is sufficient storage on your device to install required Play store components. You may also need to uninstall and/or clear cache and data of the Play Services app, accessible by enabling "show system services" from within the device App settings.
 
 Also, ensure the following is present in your app's AndroidManifest.xml, inside the Application tags:
+
 
 ```xml
 <meta-data
