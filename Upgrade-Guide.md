@@ -45,7 +45,7 @@ IProov.getIProovConnection(activity).launch(options, token, new IProov.IProovCap
     @Override public void onSuccess(String token) {
         // Successfully registered (enrol) or iProoved (verify)
     }
-    @Override public void onFailure(String reason, String feedback) {
+    @Override public void onFailure(@Nullable String reason, @Nullable String feedback) {
         // Failed to registered (enrol) or iProoved (verify)
         // This is usually due to lighting conditions or face movement
     }
@@ -124,6 +124,8 @@ Under the ".ui" hierarchy:
 + `int logoImage;`
 + `int notificationImage;`
 + `String notificationTitle;`
++ `boolean scanLineDisabled = false;` - new, was under .capture
++ `Filter filter = VIBRANT;` - new, one of {CLASSIC, SHADED, VIBRANT}
 
 Under the ".network" hierarchy:
 + `boolean disableCertificatePinning = false;` - was called pinningDisabled
@@ -133,7 +135,6 @@ Under the ".capture" hierarchy:
 + `int maxPitchAngle;`
 + `int maxYawAngle;`
 + `int maxRollAngle;`
-+ `boolean scanLineDisabled;` - new
 
 ### Reason enum changes
 
