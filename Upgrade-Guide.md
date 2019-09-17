@@ -49,7 +49,7 @@ IProov.getIProovConnection(activity).launch(options, token, new IProov.IProovCap
         // Failed to registered (enrol) or iProoved (verify)
         // This is usually due to lighting conditions or face movement
     }
-    @Override public void onCanceled() {
+    @Override public void onCancelled() {
         // The user hit back or home and cancelled the scan
     }
     @Override public void onProgressUpdate(String message, double progress) {
