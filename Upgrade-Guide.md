@@ -88,7 +88,7 @@ Optional
 + `boolean enableScreenshots;`
 + `boolean enableRemoteLogging;` - removed
 + `String regularFont;`
-+ `String boldFont;`
++ `String boldFont;` - removed
 + `boolean swapMessagePosition;` - removed
 + `int connectingOvalColor;`
 + `int notReadyOvalColor;`
