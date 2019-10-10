@@ -39,7 +39,7 @@ Note the new hierarchical structure of the options.
 ```java
 IProov.Options options = new IProov.Options()
 	.ui.setLogoImage(R.mipmap.ic_launcher);
-	.ui.setBoldFont("Merriweather-Bold.ttf");
+	.ui.setFontAsset("Merriweather-Bold.ttf");
 
 IProov.getIProovConnection(activity).launch(options, token, new IProov.IProovCaptureListener() {
     @Override public void onSuccess(String token) {
@@ -107,34 +107,39 @@ Optional
 
 ### New Options (v5.0.0)
 
+Note all Options now can be reset to null.
+
 Optional
 
 Under the ".ui" hierarchy:
-+ `boolean autoStartDisabled = false;` - was called autoStart and inverted in meaning
++ `Boolean autoStartDisabled = false;` - was called autoStart and inverted in meaning
 + `String locale = "";` - was called localeOverride
 + `String title;` - replaces messageDisabled, allowing title (message) to be changed, otherwise set by system if null
-+ `int backgroundColor;` - was called startingBackgroundColor
-+ `int lineColor;` - was called startingEdgeColor
-+ `boolean enableScreenshots;`
-+ `String regularFont;`
-+ `String boldFont;`
-+ `int loadingTintColor;` - was called connectingOvalColor
-+ `int notReadyTintColor;` - was called notReadyOvalColor
-+ `int readyTintColor;` - was called readyOvalColor
-+ `int logoImage;`
-+ `int notificationImage;`
++ `Integer backgroundColor;` - was called startingBackgroundColor
++ `Integer lineColor;` - was called startingEdgeColor
++ `Boolean enableScreenshots;`
++ `String fontAsset;` - was called regularFont (boldFont removed), from asset folder
++ `String fontResource;` - new resource based font method
++ `Integer loadingTintColor;` - was called connectingOvalColor
++ `Integer notReadyTintColor;` - was called notReadyOvalColor
++ `Integer readyTintColor;` - was called readyOvalColor
++ `Integer logoImage;`
++ `Integer notificationImage;`
 + `String notificationTitle;`
-+ `boolean scanLineDisabled = false;` - new, was under .capture
++ `Boolean scanLineDisabled = false;` - new, was under .capture
 + `Filter filter = VIBRANT;` - new, one of {CLASSIC, SHADED, VIBRANT}
 
 Under the ".network" hierarchy:
-+ `boolean disableCertificatePinning = false;` - was called pinningDisabled
-+ `int[] certificates;` - was called certificateFiles
++ `Boolean disableCertificatePinning = false;` - was called pinningDisabled
++ `List<Integer> certificates;` - was called certificateFiles, was array
++ `StreamingTransport streamingTransport;` - new, control over network
++ `Integer streamingTimeoutSecs;` - new, control over network
++ `String streamingPath;` - new, control over network
 
 Under the ".capture" hierarchy:
-+ `int maxPitchAngle;`
-+ `int maxYawAngle;`
-+ `int maxRollAngle;`
++ `Integer maxPitchAngle;`
++ `Integer maxYawAngle;`
++ `Integer maxRollAngle;`
 
 ### Reason enum changes
 
