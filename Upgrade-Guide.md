@@ -112,34 +112,36 @@ Note all Options now can be reset to null.
 Optional
 
 Under the ".ui" hierarchy:
-+ `Boolean autoStartDisabled = false;` - was called autoStart and inverted in meaning
-+ `String locale = "";` - was called localeOverride
++ `Boolean autoStartDisabled` - was called autoStart and inverted in meaning
 + `String title;` - replaces messageDisabled, allowing title (message) to be changed, otherwise set by system if null
 + `Integer backgroundColor;` - was called startingBackgroundColor
 + `Integer lineColor;` - was called startingEdgeColor
 + `Boolean enableScreenshots;`
-+ `String fontAsset;` - was called regularFont (boldFont removed), from asset folder
-+ `String fontResource;` - new resource based font method
 + `Integer loadingTintColor;` - was called connectingOvalColor
 + `Integer notReadyTintColor;` - was called notReadyOvalColor
 + `Integer readyTintColor;` - was called readyOvalColor
++ `String fontAsset;` - was called regularFont (boldFont removed), from asset folder
++ `String fontResource;` - new resource based font method
 + `Integer logoImage;`
 + `Integer notificationImage;`
 + `String notificationTitle;`
-+ `Boolean scanLineDisabled = false;` - new, was under .capture
-+ `Filter filter = VIBRANT;` - new, one of {CLASSIC, SHADED, VIBRANT}
-
-Under the ".network" hierarchy:
-+ `Boolean disableCertificatePinning = false;` - was called pinningDisabled
-+ `List<Integer> certificates;` - was called certificateFiles, was array
-+ `StreamingTransport streamingTransport;` - new, control over network
-+ `Integer streamingTimeoutSecs;` - new, control over network
-+ `String streamingPath;` - new, control over network
++ `Boolean scanLineDisabled;` - new, was under .capture
++ `Filter filter;` - new, one of {CLASSIC, SHADED, VIBRANT}
++ `Orientation orientation;` - new, one of {PORTRAIT, REVERSE_PORTRAIT, LANDSCAPE, REVERSE_LANDSCAPE}
 
 Under the ".capture" hierarchy:
 + `Integer maxPitchAngle;`
 + `Integer maxYawAngle;`
 + `Integer maxRollAngle;`
++ `CameraLensFacing cameraLensFacing;` - new, select camera to use, to support kiosks
+
+Under the ".network" hierarchy:
++ `String baseURL;`
++ `List<Integer> certificates;` - was called certificateFiles, was array
++ `Boolean disableCertificatePinning` - was called pinningDisabled
++ `StreamingTransport streamingTransport;` - new, control over network
++ `Integer streamingTimeoutSecs;` - new, control over network
++ `String streamingPath;` - new, control over network
 
 ### Reason enum changes
 
