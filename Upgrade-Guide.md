@@ -87,7 +87,7 @@ Optional
 + `int lowLightEdgeColor;` - removed
 + `boolean enableScreenshots;`
 + `boolean enableRemoteLogging;` - removed
-+ `String regularFont;`
++ `String regularFont;` - removed
 + `String boldFont;` - removed
 + `boolean swapMessagePosition;` - removed
 + `int connectingOvalColor;`
