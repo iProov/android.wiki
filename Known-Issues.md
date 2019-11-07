@@ -1,4 +1,4 @@
-# Android SDK 5.0.0-beta3
+# Android SDK 5.0.0-beta4
 
 Currently, no known issues. The new lighting detector is disabled for the beta, whilst data is gathered.
 
