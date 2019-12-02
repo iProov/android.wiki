@@ -10,6 +10,7 @@ This has been a major revision.
 2. You no longer need to use Intents (and ActivityResults)
 3. Android SDK 16-19 is NO LONGER supported. Now requires a minimum of Android SDK 21+ (v5 Lollipop).
 4. Options have changed
+5. How you launch iProov has been greatly simplified
 
 #### Tokens
 
@@ -145,7 +146,40 @@ Under the ".network" hierarchy:
 
 ### Reason enum changes
 
-The following reasons no longer exist, because registration and enrollment are no longer in the SDK: `UNKNOWN_IDENTITY`, `ALREADY_ENROLLED`
+The following reasons no longer exist, because both registration and enrolment are no longer in the SDK: `UNKNOWN_IDENTITY`, `ALREADY_ENROLLED`. Also Reason codes have been consolidated and simplified overall.
+
+##### Old Reasons (v4.4.0)
+
+```java
+public enum Reason {
+    GENERAL_ERROR,
+    NETWORK_ERROR,
+    STREAMING_ERROR,
+    UNKNOWN_IDENTITY,
+    ALREADY_ENROLLED,
+    USER_PRESSED_BACK,
+    USER_PRESSED_HOME,
+    UNSUPPORTED_DEVICE,
+    CAMERA_PERMISSION_DENIED,
+    SSL_EXCEPTION,
+    SERVER_ABORT;
+ }
+```
+
+##### New Reasons (v5.0.0)
+
+```java
+public enum Reason {
+        ENCODER_ERROR,
+        STREAMING_ERROR,
+        UNSUPPORTED_DEVICE,
+        CAMERA_PERMISSION_DENIED,
+        SERVER_ERROR,
+        MULTI_WINDOW_MODE_UNSUPPORTED,
+        CAMERA_ERROR,
+        LIGHTING_MODEL_ERROR
+     }
+```
 
 ### Upgrading from SDK v3.4.x
 
