@@ -1,6 +1,6 @@
-# Android SDK 5.0.0-beta4
+# Android SDK 5.0.0-beta5
 
-Currently, no known issues. The new lighting detector is disabled for the beta, whilst data is gathered.
+Currently, no known issues.
 
 # Face oval remains grey with "Starting detector..." feedback message on Android SDK 4.4.0
 
