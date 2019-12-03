@@ -1,6 +1,12 @@
 # Android SDK 5.0.0-beta5
 
-Currently, no known issues.
+## Unsupported Devices
+
+* Samsung Galaxy S4
+
+## Devices With Issues
+
+* LG Q6 (focal length not provided)
 
 # Face oval remains grey with "Starting detector..." feedback message on Android SDK 4.4.0
 
