@@ -152,17 +152,17 @@ The following reasons no longer exist, because both registration and enrolment a
 
 ```java
 public enum Reason {
-    GENERAL_ERROR,
-    NETWORK_ERROR,
+    GENERAL_ERROR, -- Removed, now handled by ENCODER_ERROR and STREAMING_ERROR
+    NETWORK_ERROR, -- Removed, now handled by ENCODER_ERROR and STREAMING_ERROR
     STREAMING_ERROR,
     UNKNOWN_IDENTITY,
     ALREADY_ENROLLED,
-    USER_PRESSED_BACK,
-    USER_PRESSED_HOME,
+    USER_PRESSED_BACK, -- Removed, now handled by onCancelled()
+    USER_PRESSED_HOME, -- Removed, now handled by onCancelled()
     UNSUPPORTED_DEVICE,
     CAMERA_PERMISSION_DENIED,
-    SSL_EXCEPTION,
-    SERVER_ABORT;
+    SSL_EXCEPTION, -- Removed, now handled by STREAMING_ERROR
+    SERVER_ABORT; -- Renamed to SERVER_ERROR
  }
 ```
 
