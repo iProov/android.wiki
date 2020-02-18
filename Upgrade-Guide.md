@@ -8,7 +8,7 @@ This has been a major revision.
 
 1. Tokens (logging in, enrolment and validation) no longer form part of the SDK
 2. You no longer need to use Intents (and ActivityResults)
-3. Android SDK 16-19 is NO LONGER supported. Now requires a minimum of Android SDK 21+ (v5 Lollipop).
+3. Android SDK 16-18 is NO LONGER supported. Now requires a minimum of Android SDK 19+ (v4.4 Kitkat).
 4. Options have changed
 5. How you launch iProov has been greatly simplified
 
@@ -38,38 +38,69 @@ startActivityForResult(i, 0);
 Note the new hierarchical structure of the options.
 
 ```java
-IProov.Options options = new IProov.Options()
-	.ui.setLogoImage(R.mipmap.ic_launcher);
-	.ui.setFontAsset("Merriweather-Bold.ttf");
+IProov.Options options = new IProov.Options();
+	options.ui.autoStartDisabled = false;
+        options.ui.logoImage = R.mipmap.ic_launcher;
+        options.ui.fontPath = "Merriweather-Bold.ttf";
 
-IProov.getIProovConnection(activity).launch(options, token, new IProov.IProovCaptureListener() {
-    @Override public void onSuccess(String token) {
+IProov.launch(context, token, options, new IProov.Listener() {
+    @Override
+    public void onSuccess(String token) {
         // Successfully registered (enrol) or iProoved (verify)
     }
-    @Override public void onFailure(@Nullable String reason, @Nullable String feedback) {
+
+    @Override
+    public void onFailure(String reason, String feedback) {
         // Failed to registered (enrol) or iProoved (verify)
         // This is usually due to lighting conditions or face movement
     }
-    @Override public void onCancelled() {
-        // The user hit back or home and cancelled the scan
-    }
-    @Override public void onProgressUpdate(String message, double progress) {
+
+    @Override
+    public void onProcessing( double progress, String message) {
         // Scanning is in progress, providing a message/prompt/title for the user and a value 0.0 to 1.0 indicating how far through the process we are
     }
-    @Override public void onError(IProovException e) {
+
+    @Override
+    public void onError(IProovException e) {
         // An unrecoverable error occurred e.g. network problems. See IProovException.Reason.
     }
+
+    @Override
+    public void onCancelled() {
+        // The user hit back or home and cancelled the scan
+    }
 });
-
 ```
 
-Alternative with streaming URL (here showing with the default that is used when not provided as shown above) ...
+```kotlin
+val options = new IProov.Options()
+    .apply {
+        ui.autoStartDisabled = false
+        ui.fontPath = "Merriweather-Bold.ttf"
+        ui.logoImage = R.mipmap.ic_launcher
+    }
 
-```java
-IProov.getIProovConnection(activity).launch("https://eu.rp.secure.iproov.me", options, token, new IProov.IProovCaptureListener() {
-	...
-}
+IProov.launch(context, token, createOptions(), object : IProov.Listener {
+    override fun onSuccess(token: String) {
+        // Successfully registered (enrol) or iProoved (verify)
+    }
+    override fun onFailure(reason: String?, feedback: String?) {
+        // Failed to registered (enrol) or iProoved (verify)
+        // This is usually due to lighting conditions or face movement
+    }
+    override fun onProcessing(progress: Double, message: String) {
+        // Scanning is in progress, providing a message/prompt/title for the user and a value 0.0 to 1.0 indicating how far through the process we are
+    }
+    override fun onError(e: IProovException) {
+        // An unrecoverable error occurred e.g. network problems. See IProovException.Reason.
+    }
+    override fun onCancelled() {
+        // The user hit back or home and cancelled the scan
+    }
+})
 ```
+
+`IProov.launch()` is overloaded: from the simplest with just the parameters: `context`, `token` and `listener`, the next has those and adds `options` also; and the full one which also adds a `streamingUrl`.
 
 ##### Old Options (v4.4.0)
 
@@ -95,8 +126,8 @@ Optional
 + `int notReadyOvalColor;`
 + `int readyOvalColor;`
 + `int logoImage;`
-+ `int notificationImage;`
-+ `String notificationTitle;`
++ `int notificationImage;` - removed
++ `String notificationTitle;` - removed
 + `String pushToken;` - removed
 
 + `boolean pinningDisabled = false;`
@@ -108,8 +139,6 @@ Optional
 
 ### New Options (v5.0.0)
 
-Note all Options now can be reset to null.
-
 Optional
 
 Under the ".ui" hierarchy:
@@ -117,15 +146,13 @@ Under the ".ui" hierarchy:
 + `String title;` - replaces messageDisabled, allowing title (message) to be changed, otherwise set by system if null
 + `Integer backgroundColor;` - was called startingBackgroundColor
 + `Integer lineColor;` - was called startingEdgeColor
-+ `Boolean enableScreenshots;`
 + `Integer loadingTintColor;` - was called connectingOvalColor
 + `Integer notReadyTintColor;` - was called notReadyOvalColor
 + `Integer readyTintColor;` - was called readyOvalColor
++ `Boolean enableScreenshots;`
 + `String fontAsset;` - was called regularFont (boldFont removed), from asset folder
 + `String fontResource;` - new resource based font method
 + `Integer logoImage;`
-+ `Integer notificationImage;`
-+ `String notificationTitle;`
 + `Boolean scanLineDisabled;` - new, was under .capture
 + `Filter filter;` - new, one of {CLASSIC, SHADED, VIBRANT}
 + `Orientation orientation;` - new, one of {PORTRAIT, REVERSE_PORTRAIT, LANDSCAPE, REVERSE_LANDSCAPE}
@@ -134,15 +161,13 @@ Under the ".capture" hierarchy:
 + `Integer maxPitchAngle;`
 + `Integer maxYawAngle;`
 + `Integer maxRollAngle;`
-+ `CameraLensFacing cameraLensFacing;` - new, select camera to use, to support kiosks
++ `CameraLensFacing[] cameraLensFacing;` - new, select camera to use, can support kiosks
 
 Under the ".network" hierarchy:
-+ `String baseURL;`
 + `List<Integer> certificates;` - was called certificateFiles, was array
 + `Boolean disableCertificatePinning` - was called pinningDisabled
-+ `StreamingTransport streamingTransport;` - new, control over network
-+ `Integer streamingTimeoutSecs;` - new, control over network
-+ `String streamingPath;` - new, control over network
++ `Integer timeoutSecs;` - new, control over network
++ `String path;` - new, control over network
 
 ### Reason enum changes
 
@@ -156,7 +181,7 @@ public enum Reason {
     NETWORK_ERROR, -- Removed, now handled by ENCODER_ERROR and STREAMING_ERROR
     STREAMING_ERROR,
     UNKNOWN_IDENTITY,
-    ALREADY_ENROLLED,
+    ALREADY_ENROLLED, -- Removed, no longer handling fetching the token
     USER_PRESSED_BACK, -- Removed, now handled by onCancelled()
     USER_PRESSED_HOME, -- Removed, now handled by onCancelled()
     UNSUPPORTED_DEVICE,
