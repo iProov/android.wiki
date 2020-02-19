@@ -2,7 +2,6 @@
 
 ## Unsupported Devices
 
-* Samsung Galaxy S4
 * Huawei Rio
 
 ## Devices With Issues
