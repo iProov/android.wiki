@@ -1,4 +1,4 @@
-# Android SDK 5.0.0-beta6
+# Android SDK 5.0.0
 
 ## Unsupported Devices
 
