@@ -161,7 +161,7 @@ Under the ".capture" hierarchy:
 + `Integer maxPitchAngle;`
 + `Integer maxYawAngle;`
 + `Integer maxRollAngle;`
-+ `CameraLensFacing[] cameraLensFacing;` - new, select camera to use, can support kiosks
++ `Camera camera;` - new, select camera to use, FRONT or EXTERNAL (usb)
 
 Under the ".network" hierarchy:
 + `List<Integer> certificates;` - was called certificateFiles, was array
