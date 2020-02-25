@@ -33,7 +33,7 @@ A. Produce a basic app with the iProov SDK included, and generate an APK
 
 B. Modify the same app to remove the iProov SDK, and generate an APK
 
-We then analyzed both SDKs using the built-in Android Studio tools, which showed that the addition of the iProov SDK added approximately 500 KB to the download size of the APK.
+We then analyzed both SDKs using the built-in Android Studio tools, which showed that the addition of the iProov SDK added approximately **500 KB** to the download size of the APK.
 
 > NOTE: This does not include the addition of the optional iProov Firebase module (not required by most customers). The Firebase module itself is extremely lightweight and just acts as a thin wrapper around Firebase, so almost the entire size impact of adding Firebase will come from Google's Firebase library itself.
 
