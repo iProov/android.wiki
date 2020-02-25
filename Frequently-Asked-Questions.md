@@ -34,3 +34,5 @@ A. Produce a basic app with the iProov SDK included, and generate an APK
 B. Modify the same app to remove the iProov SDK, and generate an APK
 
 We then analyzed both SDKs using the built-in Android Studio tools, which showed that the addition of the iProov SDK added approximately 500 KB to the download size of the APK.
+
+_These calculations were performed in February 2020 using Android Studio 3.5.3 and are correct as of iProov SDK 5.0.0._
