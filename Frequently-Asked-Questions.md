@@ -1,0 +1,36 @@
+### What is the size impact of the Android SDK?
+
+We know that SDK size impact is an important factor, and we continue to do everything we can to pack iProov's advanced technologies into as small a payload as possible. We get asked this question quite a bit, and it's a hard one to answer.
+
+**The short answer:** It depends. Approximately 500 KB in typical cases.
+
+**The long answer:**
+
+When assessing the size impact, a key aspect will be to consider how many (if any) dependencies are shared between the iProov SDK and your app.
+
+The iProov Android SDK has the following dependency tree:
+
+```
++--- io.socket:socket.io-client:0.9.0
+|    \--- io.socket:engine.io-client:0.9.0
+|         \--- com.squareup.okhttp3:okhttp:3.8.1
+|              \--- com.squareup.okio:okio:1.13.0
++--- com.android.support:appcompat-v7:28.0.0
+|    \--- (Dependency tree truncated)
++--- com.android.support:exifinterface:28.0.0
+     \--- com.android.support:support-annotations:28.0.0
+```
+
+So if for example your app already uses OkHttp (or another library which depends on OkHttp, such as Retrofit), or the Support Libraries, or uses Jetifier to convert to AndroidX, it will cause a difference in the size impact that the SDK will have on your app.
+
+In addition, app downloads from Google Play are compressed, which further reduces the SDK size impact.
+
+Since the size impact of the iProov SDK depends heavily upon the configuration of your existing app, it is impossible to provide an accurate determination of size impact across all possible scenarios.
+
+However, to provide a rough estimate, we followed the following procedure:
+
+A. Produce a basic app with the iProov SDK included, and generate an APK
+
+B. Modify the same app to remove the iProov SDK, and generate an APK
+
+We then analyzed both SDKs using the built-in Android Studio tools, which showed that the addition of the iProov SDK added approximately 500 KB to the download size of the APK.
