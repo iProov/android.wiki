@@ -2,7 +2,19 @@
 
 >NOTE FOR ECLIPSE USERS: The SDK is packaged in AAR format. Android Studio (which is now the main Android development environment being promoted by Google) has excellent support for AAR dependencies. For legacy projects still using Eclipse, support for AARs is limited, but can be achieved using various plugins/workarounds. For more information on using AAR dependencies within Eclipse, please see [here](https://commonsware.com/blog/2014/07/03/consuming-aars-eclipse.html) (However, please note that this is unsupported.)
 
-### Upgrading from SDK v4.4.0
+## Upgrading from v5.0.0 to v5.1.0
+
+### Launching the SDK
+
+The `Launch()` method in 5.0.0 which passed the listener as the final parameter has been deprecated in favor of a `Launch()` method without the listener. All other parameters remain the same, You must now register the listener with a call to `IProov.RegisterListener(listener)` in your Activity `OnCreate()` method, and call `IProov.UnregisterListener()` in `OnDestroy()`. Consult the README for further details.
+
+### Logo image API change
+
+`Options.Ui.LogoImage` has been removed and replaced with two new options:
+- `Options.Ui.LogoImageResource` - pass a drawable resource ID
+- `Options.Ui.LogoImageDrawable` - pass a drawable directly
+
+## Upgrading from SDK v4.4.0
 
 This has been a major revision.
 
@@ -12,17 +24,17 @@ This has been a major revision.
 4. Options have changed
 5. How you launch iProov has been greatly simplified
 
-#### Tokens
+### Tokens
 
 For security reasons, the old three-step flow has been separated out. Logging in, enrolment and validation are now done via our API only. The SDK now only provides the scanner function. This allows for a more secure flow. You are expected to secure your apiKey and secret on your own API servers (and no longer have to ship them inside your app) behind suitable end points. There your servers will call our API when called upon by your app.
 
 For convenience, and certainly NOT for production, we provide [sample client api code](https://github.com/iProov/android/tree/master/maven/com/iproov/android-api-client) to help you to test your app out before you have suitable server endpoints created. Indeed, the ["Waterloo Bank" sample app](https://github.com/iProov/android/tree/master/waterloo-bank) uses this, so you can look at that for sample usage.
 
-#### Launching
+### Launching
 
 Note that if you are using Kotlin then the ["Waterloo Bank" sample app](https://github.com/iProov/android/tree/master/waterloo-bank) demonstrates both Java and Kotlin for you to compare and contrast.
 
-##### Old Method (v4.4.0)
+### Old Method (v4.4.0)
 
 ```java
 Intent i = new IProov.NativeClaim.Builder(actvity)
@@ -33,7 +45,7 @@ Intent i = new IProov.NativeClaim.Builder(actvity)
 startActivityForResult(i, 0);
 ```
 
-##### New Method (v5.0.0)
+#### New Method (v5.0.0)
 
 Note the new hierarchical structure of the options.
 
@@ -102,7 +114,7 @@ IProov.launch(context, token, createOptions(), object : IProov.Listener {
 
 `IProov.launch()` is overloaded: from the simplest with just the parameters: `context`, `token` and `listener`, the next has those and adds `options` also; and the full one which also adds a `streamingUrl`.
 
-##### Old Options (v4.4.0)
+#### Old Options (v4.4.0)
 
 Required
 
@@ -137,7 +149,7 @@ Optional
 + `int maxYawAngle;`
 + `int maxRollAngle;`
 
-### New Options (v5.0.0)
+## New Options (v5.0.0)
 
 Optional
 
@@ -169,11 +181,11 @@ Under the ".network" hierarchy:
 + `Integer timeoutSecs;` - new, control over network
 + `String path;` - new, control over network
 
-### Reason enum changes
+## Reason enum changes
 
 The following reasons no longer exist, because both registration and enrolment are no longer in the SDK: `UNKNOWN_IDENTITY`, `ALREADY_ENROLLED`. Also Reason codes have been consolidated and simplified overall.
 
-##### Old Reasons (v4.4.0)
+#### Old Reasons (v4.4.0)
 
 ```java
 public enum Reason {
@@ -191,7 +203,7 @@ public enum Reason {
  }
 ```
 
-##### New Reasons (v5.0.0)
+#### New Reasons (v5.0.0)
 
 ```java
 public enum Reason {
@@ -206,26 +218,26 @@ public enum Reason {
      }
 ```
 
-### Upgrading from SDK v3.4.x
+## Upgrading from SDK v3.4.x
 
 NB: the UIOptions class has been renamed to IProovConfig. IProovConfig now also includes `setPrivacyPolicyDisabled`, `setInstructionsDialogDisabled` and `setMessageDisabled`, which have been moved from `NativeClaim.Builder`
 
-### Upgrading from SDK v3.3
+## Upgrading from SDK v3.3
 
 There are now some additional options available to customize the interface presented by the SDK. See the "Configuration Options" section of Readme for more info.
 
-### Upgrading from SDK v3.2
+## Upgrading from SDK v3.2
 
 In SDK v3.1.0, we moved to explicit Intents with methods to build the Intent for you. We had feedback from users that they wanted more customisation options when creating an iProov request, so we have now moved to a builder-style approach for building the intent which allows a much greater degree of flexibility.
 
-#### Old method (v3.2):
+### Old method (v3.2):
 
 ```java
 Intent i = IProov.newVerifyUsernameIntent(this, "{{api-key}}", "{{username}}");
 startActivityForResult(i, 0);
 ```
 
-#### New method (v3.3):
+### New method (v3.3):
 
 ```java
 Intent i = new IProov.NativeClaim.Builder(this)
@@ -238,7 +250,7 @@ startActivityForResult(i, 0);
 
 Consult the documentation for the full set of builders and available options that they can accept.
 
-### Upgrading from SDK v3.1 and earlier
+## Upgrading from SDK v3.1 and earlier
 
 Previously, iProov was launched by starting an Intent with the action `IProov.INTENT_IPROOV`. We have now moved to using explicit Intents.
 
@@ -246,7 +258,7 @@ We have also taken this opportunity to simplify the process of launching iProov,
 
 For further information, see the Launch Modes section. An example of the new approach versus the old one is as follows:
 
-#### Old method (pre-v3.2):
+### Old method (pre-v3.2):
 
 ```java
 Intent i = new Intent(IProov.INTENT_IPROOV);
@@ -256,7 +268,7 @@ i.putExtra(IProov.EXTRA_USERNAME, "{{username}}");
 startActivityForResult(i, 0);
 ```
 
-#### New method (v3.2):
+### New method (v3.2):
 
 ```java
 Intent i = IProov.newVerifyUsernameIntent(this, "{{api-key}}", "{{username}}");
@@ -266,7 +278,7 @@ startActivityForResult(i, 0);
 
 The delivery of the iProov result to your Activity via `onActivityResult()` is unchanged.
 
-### Upgrading from SDK v2.6.5 and earlier
+## Upgrading from SDK v2.6.5 and earlier
 
 You are no longer required to explicitly initialise iProov with a call `IProov.init(context)` before using iProov in your application, which was introduced in SDK v2.6.4.
 
