@@ -6,7 +6,7 @@
 
 ### Launching the SDK
 
-The `launch()` method in 5.0.0 which passed the listener as the final parameter has been deprecated in favor of a `launch()` method without the listener. All other parameters remain the same, You must now register the listener with a call to `IProov.registerListener(listener)` in your Activity `onCreate()` method, and call `IProov.unregisterListener()` in `onDestroy()`. Consult the README for further details.
+The `launch()` method in 5.0.0 which passed the listener as the final parameter has been deprecated in favor of a `launch()` method without the listener. All other parameters remain the same, You should now register the listener with a call to `IProov.registerListener(listener)` in your Activity `onCreate()` method, and call `IProov.unregisterListener()` in `onDestroy()`. Consult the README for further details.
 
 ### Logo image API change
 
