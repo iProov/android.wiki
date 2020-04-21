@@ -1,4 +1,4 @@
-### What is the size impact of the Android SDK?
+## What is the size impact of the Android SDK?
 
 We know that SDK size impact is an important factor, and we continue to do everything we can to pack iProov's advanced technologies into as small a payload as possible. We get asked this question quite a bit, and it's a hard one to answer.
 
