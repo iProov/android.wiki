@@ -38,3 +38,17 @@ We then analyzed both SDKs using the built-in Android Studio tools, which showed
 > NOTE: This does not include the addition of the optional iProov Firebase module (not required by most customers). The Firebase module itself is extremely lightweight and just acts as a thin wrapper around Firebase, so almost the entire size impact of adding Firebase will come from Google's Firebase library itself.
 
 _These calculations were performed in February 2020 using Android Studio 3.5.3 and are correct as of iProov SDK 5.0.0._
+
+## Why is the camera preview so slow?
+
+On some very low-end devices, the system performance is insufficient to provide a smooth iProov experience. We are always looking at optimizing the Android SDK experience on low-end devices.
+
+You should also ensure you are not running the SDK with the Android Studio debugger attached as this has a significant performance impact. You should also check the [Known Issues page](https://github.com/iProov/android/wiki/Known-Issues)
+
+## Does the SDK support AndroidX?
+
+The Android SDK is moving from using Support Libraries to AndroidX. Apps that use AndroidX can [migrate](https://developer.android.com/jetpack/androidx/migrate) third party libraries written to use Support Libraries.
+
+This SDK does not use AndroidX and so is compatible with both Support Library and AndroidX based Apps.
+
+> **NOTE:** After 1 August 2019, all apps had to target Android SDK 28 (P), or they would no longer be able to be updated, and SDK 28 (P) supports the final version of the Support Libraries before they are discontinued.
