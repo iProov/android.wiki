@@ -1,4 +1,10 @@
-## Upgrading from v5.0.0 to v5.1.0
+## Upgrading to v5.2.0
+
+There is a new item added to the Reason enum called `CAPTURE_ALREADY_ACTIVE_ERROR`. The purpose of this error is to inform when the previous IProov is still running. The details are as follows:
+  + IProov will still be running, after its Activity has closed and the user is returned to the calling Activity, until a terminating event is sent through the `IProov.Listener` (such events are: `onSuccess()`, `onError()`, `onCancelled()` and `onFailure()`).
+  + If `IProov.launch()` is called before such a terminating event then `onError()` will be called with `Reason.CAPTURE_ALREADY_ACTIVE_ERROR`.
+
+## Upgrading to v5.1.0
 
 ### Launching the SDK
 
@@ -10,7 +16,7 @@ The `launch()` method in 5.0.0 which passed the listener as the final parameter 
 - `Options.ui.logoImageResource` - pass a drawable resource ID
 - `Options.ui.logoImageDrawable` - pass a drawable directly
 
-## Upgrading from SDK v4.4.0
+## Upgrading to v5.0.0
 
 This has been a major revision.
 
@@ -214,15 +220,15 @@ public enum Reason {
      }
 ```
 
-## Upgrading from SDK v3.4.x
+## Upgrading to SDK v4.4.0
 
 NB: the UIOptions class has been renamed to IProovConfig. IProovConfig now also includes `setPrivacyPolicyDisabled`, `setInstructionsDialogDisabled` and `setMessageDisabled`, which have been moved from `NativeClaim.Builder`
 
-## Upgrading from SDK v3.3
+## Upgrading to SDK v3.4.x
 
 There are now some additional options available to customize the interface presented by the SDK. See the "Configuration Options" section of Readme for more info.
 
-## Upgrading from SDK v3.2
+## Upgrading to SDK v3.3
 
 In SDK v3.1.0, we moved to explicit Intents with methods to build the Intent for you. We had feedback from users that they wanted more customisation options when creating an iProov request, so we have now moved to a builder-style approach for building the intent which allows a much greater degree of flexibility.
 
@@ -246,7 +252,7 @@ startActivityForResult(i, 0);
 
 Consult the documentation for the full set of builders and available options that they can accept.
 
-## Upgrading from SDK v3.1 and earlier
+## Upgrading to  SDK v3.2
 
 Previously, iProov was launched by starting an Intent with the action `IProov.INTENT_IPROOV`. We have now moved to using explicit Intents.
 
