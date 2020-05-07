@@ -6,7 +6,10 @@
 
 ## Devices With Issues
 
-* LG Q6 (focal length not provided)
+* **Device Too Close Issue** - Consumer need for "selfie" cameras without "selfie sticks" is leading to more front cameras with wider angle lenses. This in turn leads to the problem that users of IProov have to bring the screen unsatisfyingly close to their face. Many devices with wider angled lenses are still acceptable, but could be better. To address this, we are building a "zoom" feature that will simply compensate and allow users to move the phone farther away. Until this deceptively simple feature is perfected and released, it is worth noting that the following devices are known to be particularly badly affected:
+
+  + LG Q6
+  + LG K10
 
 # Face oval remains grey with "Starting detector..." feedback message on Android SDK 4.4.0
 
