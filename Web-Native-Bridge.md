@@ -21,59 +21,50 @@ We have also implemented this in such a way that if your webpages are served bot
 1. Include the iProov Android SDK v5.2.0+ into your native app. Follow the installation instructions [here](https://github.com/iProov/android#-installation).
 
 	>  NOTE: You only need to follow the "Installation" instructions, not "Get Started".
-	
 
-2. Enable JavaScript execution in your webView
+2. Enable JavaScript execution in your WebView:
 
 	```kotlin
 	webView.settings.javaScriptEnabled = true
 	```
 
-4. You need to pass webView navigation events to the iProov SDK so that it will be launched when requested by the Web SDK, you do this by attaching a `WebViewClient`:
+4. You need to pass the WebView navigation events to the iProov SDK so that it will be launched when requested by the Web SDK, you do this by attaching a `WebViewClient`:
 
-##### Kotlin
-
-```kotlin
-	override fun onCreate(savedInstanceState: Bundle?) {
-            super.onCreate(savedInstanceState)
-
-	    val webView : WebView = findViewById(R.id.your_webView)
-            webView.webViewClient = object : WebViewClient() {
-
-            @RequiresApi(Build.VERSION_CODES.LOLLIPOP)
-            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean
-                = request?.let { IProov.handle(it.url, view!!) } ?: false
-
-            override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean
-                = url?.let { IProov.handle(Uri.parse(it), view!!) } ?: false
+	##### Kotlin
+	
+	```kotlin
+	webView.webViewClient = object : WebViewClient() {
+	
+		@RequiresApi(Build.VERSION_CODES.LOLLIPOP)
+		override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean
+			= request?.let { IProov.handle(it.url, view!!) } ?: false
+	
+		override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean
+			= url?.let { IProov.handle(Uri.parse(it), view!!) } ?: false
+	}
+	```
+	
+	##### Java
+	
+	```java
+    webView.setWebViewClient(new WebViewClient() {
+	
+        @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            return IProov.handle(request.getUrl(), view);
         }
-    }
-```
-##### Java
-
-
-```java
-    @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        WebView webView = findViewById(R.id.your_webView);
-
-        webView.setWebViewClient(new WebViewClient() {
-
-            @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return IProov.handle(request.getUrl(), view);
-            }
-
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                return IProov.handle(Uri.parse(url), view);
-            }
-        });
-    }
-```
+	
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView view, String url) {
+            return IProov.handle(Uri.parse(url), view);
+        }
+        
+    });
+	```
 	
 	> Note: The `IProov.handle()` call is only ever used to determine whether to launch the native SDK in response to the navigation event, and this is done locally on-device. iProov does not monitor or collect the navigation events in your app. If you are concerned about this call from a privacy perspective, you can feel free to add an additional check to only pass iProov URL's with the host `iproov.app`.
 	
-🎉 **Congratulations!** You have now successfully integrated the Web/Native bridge. You can now try launching the iProov Web SDK from within your WebView-based app. You should find that the native SDK is launched, and then delivers the callbacks straight back to the 
+🎉 **Congratulations!** You have now successfully integrated the Web/Native bridge. You can now try launching the iProov Web SDK from within your WebView-based app. You should find that the native SDK is launched, and then delivers the callbacks straight back to the Web SDK.
+
+If you require further assistance, please [contact iProov support](mailto:support@iproov.com).
