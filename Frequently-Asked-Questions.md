@@ -47,8 +47,8 @@ You should also ensure you are not running the SDK with the Android Studio debug
 
 ## Does the SDK support AndroidX?
 
-The Android SDK is moving from using Support Libraries to AndroidX. Apps that use AndroidX can [migrate](https://developer.android.com/jetpack/androidx/migrate) third party libraries written to use Support Libraries.
+The Android OS SDK is moving from using Support Libraries to AndroidX. Apps that use AndroidX can [migrate](https://developer.android.com/jetpack/androidx/migrate) third party libraries written to use Support Libraries.
 
-This SDK does not use AndroidX and so is compatible with both Support Library and AndroidX based Apps.
+This IProov SDK **does not use AndroidX** and so is compatible with both Support Library and AndroidX based Apps.
 
 > **NOTE:** After 1 August 2019, all apps had to target Android SDK 28 (P), or they would no longer be able to be updated, and SDK 28 (P) supports the final version of the Support Libraries before they are discontinued.
