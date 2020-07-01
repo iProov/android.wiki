@@ -1,3 +1,17 @@
+## Upgrading to v5.3
+
+### New callback statuses
+
+v5.3 introduces connection callbacks, which means that the iProov UI is not displayed until the connection to iProov's servers has been established. This means that you can keep the user in your app and provide the appropriate UI until the connection has been established.
+
+You must now implement new the `onConnecting()` and `onConnected()` statuses in the iProov listener.
+
+If you do not wish to implement your own custom UI for connecting and revert to the legacy behavior from v5.2 and earlier, you can opt-out of this new feature by setting `options.ui.useLegacyConnectingUI = true;` which will continue to show the connecting indication within the iProov SDK itself.
+
+Please note that the `useLegacyConnectingUI` option is deprecated, and will be removed in a future version of the SDK. All customers are advised to adopt the new connection callbacks as soon as possible.
+
+Also be advised that `options.ui.loadingTintColor` has also been deprecated, as this only takes effect when the legacy connecting UI is displayed.
+
 ## Upgrading to v5.2.0
 
 There is a new item added to the Reason enum called `CAPTURE_ALREADY_ACTIVE_ERROR`. The purpose of this error is to inform when the previous IProov is still running. The details are as follows:
