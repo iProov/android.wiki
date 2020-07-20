@@ -12,6 +12,14 @@ Please note that the `useLegacyConnectingUI` option is deprecated, and will be r
 
 Also be advised that `options.ui.loadingTintColor` has also been deprecated, as this only takes effect when the legacy connecting UI is displayed.
 
+### AndroidX
+
+v5.3 updates the SDK to AndroidX and thus apps using 5.3+ **must** support AndroidX (AndroidX is required for Target API Level 29+).
+
+Play Console Target API Levels are described [here](https://support.google.com/googleplay/android-developer/answer/113469#targetsdk). This states that Target API Level 29+ is required for new apps from Aug 3, 2020 and for app updates from Nov 2, 2020.
+
+Migrating to AndroidX is described [here](https://developer.android.com/jetpack/androidx/migrate).
+
 ## Upgrading to v5.2.0
 
 There is a new item added to the Reason enum called `CAPTURE_ALREADY_ACTIVE_ERROR`. The purpose of this error is to inform when the previous IProov is still running. The details are as follows:
