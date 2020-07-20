@@ -14,7 +14,7 @@ Also be advised that `options.ui.loadingTintColor` has also been deprecated, as 
 
 ### AndroidX
 
-v5.3 updates the SDK to AndroidX and thus apps using 5.3+ **must** support AndroidX (AndroidX is required for Target API Level 29+).
+v5.3 updates the SDK to AndroidX and thus apps using 5.3+ **must** support AndroidX and Target API Level 29+ (AndroidX is required for Target API Level 29+).
 
 Play Console Target API Levels are described [here](https://support.google.com/googleplay/android-developer/answer/113469#targetsdk). This states that Target API Level 29+ is required for new apps from Aug 3, 2020 and for app updates from Nov 2, 2020.
 
