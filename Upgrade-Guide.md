@@ -20,7 +20,7 @@ Play Console Target API Levels are described [here](https://support.google.com/g
 
 Migrating to AndroidX is described [here](https://developer.android.com/jetpack/androidx/migrate).
 
-## Upgrading to v5.2.0
+## Upgrading to v5.2.0+
 
 There is a new item added to the Reason enum called `CAPTURE_ALREADY_ACTIVE_ERROR`. The purpose of this error is to inform when the previous IProov is still running. The details are as follows:
   + IProov will still be running, after its Activity has closed and the user is returned to the calling Activity, until a terminating event is sent through the `IProov.Listener` (such events are: `onSuccess()`, `onError()`, `onCancelled()` and `onFailure()`).
