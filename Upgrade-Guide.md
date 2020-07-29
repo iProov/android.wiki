@@ -20,9 +20,11 @@ Play Console Target API Levels are described [here](https://support.google.com/g
 
 Migrating to AndroidX is described [here](https://developer.android.com/jetpack/androidx/migrate).
 
+## Upgrading to v5.2.2
+
 ### Exceptions
 
-v5.3 improves `IProovException`s with subclasses and removes `Reason` enum for convenience.
+v5.2.2 improves `IProovException`s with subclasses and removes `Reason` enum for convenience.
 
 + `IProovException` has moved package from `com.iproov.sdk` to `com.iproov.sdk.core.exception`
 	+ `Reason` enum replaced with Error string constants
