@@ -1,4 +1,4 @@
-## Upgrading to v5.3
+## Upgrading to v5.3 (beta2)
 
 ### New callback statuses
 
@@ -19,6 +19,24 @@ v5.3 updates the SDK to AndroidX and thus apps using 5.3+ **must** support Andro
 Play Console Target API Levels are described [here](https://support.google.com/googleplay/android-developer/answer/113469#targetsdk). This states that Target API Level 29+ is required for new apps from Aug 3, 2020 and for app updates from Nov 2, 2020.
 
 Migrating to AndroidX is described [here](https://developer.android.com/jetpack/androidx/migrate).
+
+### Exceptions
+
+v5.3 improves `IProovException`s with subclasses and removes `Reason` enum for convenience.
+
++ `IProovException` has moved package from `com.iproov.sdk` to `com.iproov.sdk.core.exception`
+	+ `Reason` enum replaced with Error string constants
++ New subclasses of `IProovException`, which are also found in `com.iproov.sdk.core.exception`, that encapsulate the new Error string constants
+	+ `CameraException`
+	+ `CameraPermissionException`
+	+ `CaptureAlreadyActiveException`
+	+ `EncoderException`
+	+ `FaceDetectorException`
+	+ `LightingModelException`
+	+ `MultiWindowException`
+	+ `ServerException`
+	+ `StreamingException`
+	+ `UnsupportedDeviceException`
 
 ## Upgrading to v5.2.0+
 
