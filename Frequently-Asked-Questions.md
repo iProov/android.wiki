@@ -1,4 +1,4 @@
-## What is the Option.ui.activityCompatibilityRequestCode?
+## What is the Option.ui.activityCompatibilityRequestCode? (v5.2.3 & v6.0+)
 
 For most cases, leave this value as `null`.
 
