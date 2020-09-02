@@ -1,3 +1,13 @@
+## What is the Option.ui.activityCompatibilityRequestCode?
+
+For most cases, leave this value as `null`.
+
+In some cases, you might want the IProov Activity to be started using `startActivityForResult()` instead of `startActivity()`. To achieve this, ensure that you pass your calling Activity as context to `IProov.launch()` and set some `short` value for `ui.activityCompatibilityRequestCode`, which will be the `requestCode` for the result. This allows you to identify (and ignore) the result from IProov (which is always zero) in `onActivityResult()` if you have already implemented it. A result here from IProov means nothing, it is just a side-effect.
+
+This peculiar option fixes an unusual bug in Android when the calling Activity has `launchMode="singleInstance"`. If a Single Instance Activity starts another Activity then that Activity will be in a new Task by itself. Surprisingly, `back` and `finish()` will return you to the Single Instance Activity EXCEPT if the task switcher (square button) has been activated (even if the same task is immediately reselected) in which case the system does not have anywhere to go and destroys the Activity and does not return to the Single Instance Activity. The system is in a strange state now since the destroyed Activity is still in the task switcher and can be resumed even though it was destroyed.
+
+This bug in Android has been proven to exist in Android OS versions 5 through to 10. Google themselves advise against using Single Instance Activities, but in case they are used, IProov can still be made to work with this option.
+
 ## What is the size impact of the Android SDK?
 
 We know that SDK size impact is an important factor, and we continue to do everything we can to pack iProov's advanced technologies into as small a payload as possible. We get asked this question quite a bit, and it's a hard one to answer.
