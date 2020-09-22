@@ -1,8 +1,8 @@
-## Upgrading to v5.3 (beta2)
+## Upgrading to v6.0 (beta1)
 
 ### New callback statuses
 
-v5.3 introduces connection callbacks, which means that the iProov UI is not displayed until the connection to iProov's servers has been established. This means that you can keep the user in your app and provide the appropriate UI until the connection has been established.
+v6.0 introduces connection callbacks, which means that the iProov UI is not displayed until the connection to iProov's servers has been established. This means that you can keep the user in your app and provide the appropriate UI until the connection has been established.
 
 You must now implement new the `onConnecting()` and `onConnected()` statuses in the iProov listener.
 
@@ -14,11 +14,19 @@ Also be advised that `options.ui.loadingTintColor` has also been deprecated, as 
 
 ### AndroidX
 
-v5.3 updates the SDK to AndroidX and thus apps using 5.3+ **must** support AndroidX and Target API Level 29+ (AndroidX is required for Target API Level 29+).
+v6.0 updates the SDK to AndroidX and thus apps using 6.0+ **must** support AndroidX and Target API Level 29+ (AndroidX is required for Target API Level 29+).
 
 Play Console Target API Levels are described [here](https://support.google.com/googleplay/android-developer/answer/113469#targetsdk). This states that Target API Level 29+ is required for new apps from Aug 3, 2020 and for app updates from Nov 2, 2020.
 
 Migrating to AndroidX is described [here](https://developer.android.com/jetpack/androidx/migrate).
+
+### Failures and Errors
+
+To simplify things, the error `StreamingException` has been renamed to `NetworkException`, and the failures `network_problem` and `user_timeout` have been aggregated into it.
+
+### Firebase ML and MLKit
+
+Since the FirebaseML face detector has been replaced by ML Kit, we have followed suit. This removes the dependency of registering with firebase to use this face detector, and in keeping we have renamed this library from `iproov-firebase` to `iproov-mlkit`.
 
 ## Upgrading to v5.2.2
 
