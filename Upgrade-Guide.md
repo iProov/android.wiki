@@ -1,3 +1,9 @@
+## Upgrading to v6.0 (beta4)
+
+### Multiple Listener callbacks
+
+The previous `IProov.unregisterListener();` was error prone and so it now expects to be passed a listener thus: `IProov.unregisterListener(listener);`. This allows for multiple listeners to be registered and unregistered within their own scope without having any adverse effects of other code's listener(s).
+
 ## Upgrading to v6.0 (beta1)
 
 ### New callback statuses
