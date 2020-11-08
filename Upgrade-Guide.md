@@ -2,7 +2,7 @@
 
 ### New Success and Failure callback signatures
 
-The `onSuccess()` and `onFailure()` callbacks have changed signature from multiple values to a single class. So we now have (in Java) `onSuccess(@NonNull SuccessResult result)` and `onFailure(@NonNull FailureResult result)`. The token is still available inside `SuccessResult` and is also newly added to the `FailureResult`.
+The `onSuccess()` and `onFailure()` callbacks methods in `IProov.Listener` have changed signature from multiple values to a single class. So we now have (in Java) `onSuccess(@NonNull SuccessResult result)` and `onFailure(@NonNull FailureResult result)`. The token is still available inside `SuccessResult` and is also newly added to the `FailureResult`.
 
 ### Multiple Listener callbacks
 
