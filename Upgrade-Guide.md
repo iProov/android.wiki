@@ -1,5 +1,9 @@
 ## Upgrading to v6.0 (beta4)
 
+### New Success and Failure callback signatures
+
+The `onSuccess()` and `onFailure()` callbacks have changed signature from multiple values to a single class. So we now have (in Java) `onSuccess(@NonNull SuccessResult result)` and `onFailure(@NonNull FailureResult result)`. The token is still available inside `SuccessResult` and is also newly added to the `FailureResult`.
+
 ### Multiple Listener callbacks
 
 The previous `IProov.unregisterListener();` was error prone and so it now expects to be passed a listener thus: `IProov.unregisterListener(listener);`. This allows for multiple listeners to be registered and unregistered within their own scope without having any adverse effects of other code's listener(s).
