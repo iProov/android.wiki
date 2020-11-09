@@ -1,14 +1,45 @@
-## Upgrading to v6.0 (beta4)
+## Upgrading to v6.0
 
-### New Success and Failure callback signatures
+### Changed Success and Failure callback signatures
 
-The `onSuccess()` and `onFailure()` callbacks methods in `IProov.Listener` have changed signature from multiple values to a single class. So we now have (in Java) `onSuccess(@NonNull SuccessResult result)` and `onFailure(@NonNull FailureResult result)`. The token is still available inside `SuccessResult` and is also newly added to the `FailureResult`.
+The `onSuccess()` and `onFailure()` callbacks methods in `IProov.Listener` have changed signature from multiple values to a single class.
+
+In version 5.2.2, the signatures looked like this:
+
+Kotlin
+```kotlin
+    override fun onSuccess(token: String) {
+        // The user was successfully verified/enrolled and the token has been validated.
+        // The token passed back will be the same as the one passed in to the original call.
+    }
+
+    override fun onFailure(reason: String?, feedback: String?) {
+        // The user was not successfully verified/enrolled, as their identity could not be verified,
+        // or there was another issue with their verification/enrollment. A reason (as a string)
+        // is provided as to why the claim failed, along with a feedback code from the back-end.
+    }
+```
+
+In version 6.0+, the success and failure methods allow for further information to be passed, and to allow future extensibility, but aggregating values into a class. Also the token is now also passed in `onFailure`.
+
+You should be able to more from v5.2.2 to v 6.0.0 simply as follows:
+
+Kotlin
+```kotlin
+    override fun onSuccess(IProov.SuccessResult result) {
+        // The user was successfully verified/enrolled and the token has been validated.
+    }
+
+    override fun onFailure(IProov.FailureResult result) {
+        // The user was not successfully verified/enrolled, as their identity could not be verified,
+        // or there was another issue with their verification/enrollment.
+    }
+```
+
 
 ### Multiple Listener callbacks
 
 The previous `IProov.unregisterListener();` was error prone and so it now expects to be passed a listener thus: `IProov.unregisterListener(listener);`. This allows for multiple listeners to be registered and unregistered within their own scope without having any adverse effects of other code's listener(s).
-
-## Upgrading to v6.0 (beta1)
 
 ### New callback statuses
 
