@@ -28,14 +28,15 @@ Kotlin
 ```kotlin
     override fun onSuccess(result: IProov.SuccessResult) {
         // The user was successfully verified/enrolled and the token has been validated.
+        Log.i("Success", "Token: ${result.token}")
     }
 
     override fun onFailure(result: IProov.FailureResult) {
         // The user was not successfully verified/enrolled, as their identity could not be verified,
         // or there was another issue with their verification/enrollment.
+        Log.i("Failure", "Token: ${result.token}, reason: ${result.reason} feedbackCode: ${resule.feedbackCode}")
     }
 ```
-
 
 ### Multiple Listener callbacks
 
