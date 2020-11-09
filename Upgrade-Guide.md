@@ -26,11 +26,11 @@ You should be able to more from v5.2.2 to v 6.0.0 simply as follows:
 
 Kotlin
 ```kotlin
-    override fun onSuccess(IProov.SuccessResult result) {
+    override fun onSuccess(result: IProov.SuccessResult) {
         // The user was successfully verified/enrolled and the token has been validated.
     }
 
-    override fun onFailure(IProov.FailureResult result) {
+    override fun onFailure(result: IProov.FailureResult) {
         // The user was not successfully verified/enrolled, as their identity could not be verified,
         // or there was another issue with their verification/enrollment.
     }
