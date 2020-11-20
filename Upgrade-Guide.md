@@ -1,5 +1,7 @@
 ## Upgrading to v6.0
 
+The IProov Android Biometric SDK has had some significant improvements made to it. Listed here are the breaking changes you need to know about.
+
 ### Changed Success and Failure callback signatures
 
 The `onSuccess()` and `onFailure()` callbacks methods in `IProov.Listener` have changed signature from multiple values to a single class.
@@ -22,7 +24,7 @@ Kotlin
 
 In version 6.0+, the success and failure methods allow for further information to be passed, and to allow future extensibility, but aggregating values into a class. Also the token is now also passed in `onFailure`.
 
-You should be able to more from v5.2.2 to v 6.0.0 simply as follows:
+You should be able to move from v5.2.2 to v 6.0.0 simply as follows:
 
 Kotlin
 ```kotlin
@@ -41,6 +43,9 @@ Kotlin
 ### Multiple Listener callbacks
 
 The previous `IProov.unregisterListener();` was error prone and so it now expects to be passed a listener thus: `IProov.unregisterListener(listener);`. This allows for multiple listeners to be registered and unregistered within their own scope without having any adverse effects of other code's listener(s).
+
+Also `IProov.registerListener(listener);` will no longer immediately replay the last event unless you use `IProov.registerListener(listener, true);`
+
 
 ### New callback statuses
 
