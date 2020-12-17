@@ -51,7 +51,9 @@ iProov Android SDK 6.0+ uses AndroidX, therefore if using the latest versions of
 
 If you are still using Android Support Libraries, you must continue to use iProov Android SDK 5.x (deprecated). We would encourage you to move to AndroidX as soon as possible.
 
-## What is `option.ui.activityCompatibilityRequestCode`? (v5.2.3+)
+## What is `option.ui.activityCompatibilityRequestCode`?
+
+This option was introduced in SDK v5.2.3.
 
 For most cases, leave this value as `null` (default).
 
