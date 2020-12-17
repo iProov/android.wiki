@@ -1,13 +1,3 @@
-## What is the Option.ui.activityCompatibilityRequestCode? (v5.2.3+)
-
-For most cases, leave this value as `null`.
-
-In some cases, you might want the IProov Activity to be started using `startActivityForResult()` instead of `startActivity()`. To achieve this, ensure that you pass your calling Activity as context to `IProov.launch()` and set some `short` value for `ui.activityCompatibilityRequestCode`, which will be the `requestCode` for the result. This allows you to identify (and ignore) the result from IProov (which is always zero) in `onActivityResult()` if you have already implemented it. A result here from IProov means nothing, it is just a side-effect.
-
-This peculiar option fixes an unusual bug in Android when the calling Activity has `launchMode="singleInstance"`. If a Single Instance Activity starts another Activity then that Activity will be in a new Task by itself. Surprisingly, `back` and `finish()` will return you to the Single Instance Activity EXCEPT if the task switcher (square button) has been activated (even if the same task is immediately reselected) in which case the system does not have anywhere to go and destroys the Activity and does not return to the Single Instance Activity. The system is in a strange state now since the destroyed Activity is still in the task switcher and can be resumed even though it was destroyed.
-
-This bug in Android has been proven to exist in Android OS versions 5 through to 10. Google themselves advise against using Single Instance Activities, but in case they are used, IProov can still be made to work with this option.
-
 ## What is the size impact of the Android SDK?
 
 We know that SDK size impact is an important factor, and we continue to do everything we can to pack iProov's advanced technologies into as small a payload as possible. We get asked this question quite a bit, and it's a hard one to answer.
@@ -57,8 +47,14 @@ You should also ensure you are not running the SDK with the Android Studio debug
 
 ## Does the SDK support AndroidX?
 
-The Android OS SDK is moving from using Support Libraries to AndroidX. Apps that use AndroidX can [migrate](https://developer.android.com/jetpack/androidx/migrate) third party libraries written to use Support Libraries.
+iProov Android SDK 6.0+ uses AndroidX, therefore if using the latest versions of the Android SDK, you must use AndroidX.
 
-This IProov SDK **does not use AndroidX** and so is compatible with both Support Library and AndroidX based Apps.
+If you are still using Android Support Libraries, you must continue to use iProov Android SDK 5.x (deprecated). We would encourage you to move to AndroidX as soon as possible.
 
-> **NOTE:** After 1 August 2019, all apps had to target Android SDK 28 (P), or they would no longer be able to be updated, and SDK 28 (P) supports the final version of the Support Libraries before they are discontinued.
+## What is `option.ui.activityCompatibilityRequestCode`? (v5.2.3+)
+
+For most cases, leave this value as `null` (default).
+
+In some cases, you might want the iProov Activity to be started using `startActivityForResult()` instead of `startActivity()`. Typically, this is because your Activity has `launchMode="singleInstance"` set in the manifest. Note: This is strongly discouraged by both Google and iProov!
+
+If you must use `singleInstance` for whatever reason, then ensure that you pass your calling Activity as the context to `IProov.launch()` and set a value for `options.ui.activityCompatibilityRequestCode`, which will be the `requestCode` for the result. This allows you to identify (and ignore) the result from iProov (which is always zero) in `onActivityResult()` if you have already implemented it.
