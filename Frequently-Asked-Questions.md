@@ -55,6 +55,6 @@ If you are still using Android Support Libraries, you must continue to use iProo
 
 For most cases, leave this value as `null` (default).
 
-In some cases, you might want the iProov Activity to be started using `startActivityForResult()` instead of `startActivity()`. Typically, this is because your Activity has `launchMode="singleInstance"` set in the manifest. Note: This is strongly discouraged by both Google and iProov!
+In some cases, you might want the iProov Activity to be started using `startActivityForResult()` instead of `startActivity()`. Typically, this is because your Activity has `launchMode="singleInstance"` set in the manifest, due to a strange side-effect of how `singleInstance` Activities are handled in Android. Note: This is strongly discouraged by both Google and iProov!
 
 If you must use `singleInstance` for whatever reason, then ensure that you pass your calling Activity as the context to `IProov.launch()` and set a value for `options.ui.activityCompatibilityRequestCode`, which will be the `requestCode` for the result. This allows you to identify (and ignore) the result from iProov (which is always zero) in `onActivityResult()` if you have already implemented it.
