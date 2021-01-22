@@ -6,8 +6,6 @@ IProov Android SDK depends indirectly on okhttp 3.8.1. All reported implementati
 
 This can be achieved by downgrading the dependency that provides 4.x, by excluding okhttp package from that dependency or by a combination of both of these.
 
-It may also possible to used okhttp3 up to 4.2.2, after which our direct dependency happens to fail.
-
 Please note that a 3.x version is not necessarily older than 4.x one.
 
 We also recommend that you check the actual dependency tree, as gradle can potentially resolve dependencies differently to what you might assume.
