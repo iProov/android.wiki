@@ -23,7 +23,7 @@ If that's the case you should use okhttp 3.14.7, as the bug was fixed in that ve
 Generally you should not find any issue if this is the case. If still you have an issue in this scenario, then it is likely that you have a dependency that is forcing a version of okhttp higher than 3.12.12.
 Nevertheless, if that's the case you will have minSDK 21 instead and your app would crash in API 19. Everything should work as expected once you fix it to be a truly minSDK 19 app.
 
-### SDK ABOVE v6.2.1
+### SDK above v6.2.1
 
 We are soon releasing a new version with an updated direct dependency and that brings our indirect dependency of okhttp3 up to 3.12.12 by default.
 
