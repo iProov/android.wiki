@@ -1,3 +1,34 @@
+## Issues with okhttp
+
+### SDK v6.2.1 and below
+
+IProov Android SDK depends indirectly on okhttp 3.8.1. All reported implementation issues related to okhttp at the time of writing this note, have been due to the use of okhttp 4.x. Therefore, using okhttp 3.x is generally the solution.
+
+This can be achieved by downgrading the dependency that provides 4.x, by excluding okhttp package from that dependency or by a combination of both of these.
+
+It may also possible to used okhttp3 up to 4.2.2, after which our direct dependency happens to fail.
+
+Please note that a 3.x version is not necessarily older than 4.x one.
+
+We also recommend that you check the actual dependency tree, as gradle can potentially resolve dependencies differently to what you might assume.
+
+If you still have issues while using okhttp 3.x:
+
+### with minSDK 21+
+
+You might encounter a bug in Android 11 with error "Expected Android API level 21+ but was 29".
+It seems that okhttp versions lower than 3.13.0 are not affected by this bug, so if you find this error then you have a dependency that is probably forcing an affected version of okhttp.
+If that's the case you should use okhttp 3.14.7, as the bug was fixed in that version, or later.
+
+### with minSDK 19
+
+Generally you should not find any issue if this is the case. If still you have an issue in this scenario, then it is likely that you have a dependency that is forcing a version of okhttp higher than 3.12.12.
+Nevertheless, if that's the case you will have minSDK 21 instead and your app would crash in API 19. Everything should work as expected once you fix it to be a truly minSDK 19 app.
+
+### SDK ABOVE v6.2.1
+
+We are soon releasing a new version with an updated direct dependency and that brings our indirect dependency of okhttp3 up to 3.12.12 by default.
+
 ## What is the size impact of the Android SDK?
 
 We know that SDK size impact is an important factor, and we continue to do everything we can to pack iProov's advanced technologies into as small a payload as possible. We get asked this question quite a bit, and it's a hard one to answer.
