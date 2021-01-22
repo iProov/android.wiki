@@ -1,4 +1,4 @@
-## Issues with okhttp
+## Issues with okhttp3 Dependency
 
 ### SDK v6.2.1 and below
 
