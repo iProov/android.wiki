@@ -38,7 +38,7 @@ As of 2021, we are now seeing only extremely small numbers of transactions from 
 
 This will also result in us dropping support for Android 4.x, which will have the added benefit of allowing us to remove various workarounds from our own SDK to support API 19 and fully modernise our codebase, which should improve overall reliability and compatibility of the SDK.
 
-### Timeline for removal of TLS 1.0 & 1.1 support
+### Timeline for removal of TLS 1.0 & 1.1 support
 
 - **8 March 2021** - iProov announces deprecation of TLS 1.0 from our EU platform.
 - **Between March and September** - iProov will release Android Biometrics SDK 7.0 which increases the minimum supported API level from 19+ (Android 4.4+) to API 21+ (Android 5.0+).
@@ -48,7 +48,7 @@ This will also result in us dropping support for Android 4.x, which will have th
 
 ## FAQs
 
-### What should I do if I need to support Android 4.x longer term?
+### What should I do if I need to support Android 4.x longer term?
 
 The next major SDK release will be dropping support entirely for Android 4.x. 
 
