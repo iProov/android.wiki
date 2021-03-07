@@ -46,7 +46,6 @@ This will also result in us dropping support for Android 4.x, which will have th
 
 > **NOTE:** From March 2021, we will begin consulting with all customers utilising the EU platform, with a view to accelerating the removal of TLS 1.0 with the consent of all affected customers.
 
-
 ## FAQs
 
 ### What should I do if I need to support Android 4.x longer term?
