@@ -11,7 +11,7 @@
   + LG Q6
   + LG K10
 
-# Increased false-reject rate for Liveness Assurance on SDK versions from v6.1 to v6.3.1
+# Increased false-reject rate for Liveness Assurance on SDK versions from v6.1.0 to v6.3.1
 The SDK v6.4.0 release resolves an issue where the streamed video quality could be lower than expected, resulting in an increased false-reject rate for Liveness Assurance claims.
 
 # Face oval remains grey with "Starting detector..." feedback message on Android SDK 4.4.0
