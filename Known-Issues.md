@@ -11,6 +11,9 @@
   + LG Q6
   + LG K10
 
+# Increased false-reject rate for Liveness Assurance on SDK versions from v6.1 to v6.3.1
+The SDK v6.4.0 release resolves an issue where the streamed video quality could be lower than expected, resulting in an increased false-reject rate for Liveness Assurance claims.
+
 # Face oval remains grey with "Starting detector..." feedback message on Android SDK 4.4.0
 
 One of the initial face detection steps makes use of Google Vision face detection, which may require additional Google Play Services assets to be downloaded from the Play store. In real-world use, these will be fetched seamlessly where not already present on the device - usually during app installation itself, or if not this will happen the first time iProov is run. However in testing, running over USB can cause this installation step to be bypassed, meaning the required assets are never downloaded. To fix this, navigate to the Google Play Store app on any affected device while connected to WiFi and power, and perform any updates available (especially any related to Google Play Services).
