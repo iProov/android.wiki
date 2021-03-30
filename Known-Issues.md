@@ -1,6 +1,6 @@
-# Increased false-reject rate for Liveness Assurance on SDK versions from v6.1.0 to v6.3.1
+# Increased false-reject rate for Liveness Assurance on SDK versions from 6.1.0 to 6.3.1 inclusive
 
-The SDK v6.4.0 release resolves an issue where the streamed video quality could be lower than expected, resulting in an increased false-reject rate for Liveness Assurance claims.
+The SDK 6.4.0 release resolves an issue where the streamed video quality could be lower than expected, resulting in an increased false-reject rate for Liveness Assurance claims.
 
 # Android SDK 5.0.0
 
