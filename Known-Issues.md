@@ -8,7 +8,7 @@ We have seen this crash occur rarely on the Xiaomi Mi Mix 2 by launching the SDK
 
 We have found that this crash can be incorrectly triggered even when iProov is not launched from a `singleInstance` Activity, by launching iProov from your app and then closing your app before the iProov UI appears. In this case, when opening the task switcher, and re-selecting your app, the SDK will crash as Android will attempt to re-launch the iProov activity without there being an iProov session in progress.
 
-Fixing this issue requires architectural changes to the iProov SDK and min SDK level of 21+, and so a fix will likely only be included in the next major release of the SDK.
+Fixing this issue requires architectural changes to the iProov SDK and min SDK level of 21+, and so a fix will likely only be possible in the next major release of the SDK.
 
 #### MOB-588: `NullPointerException: Attempt to invoke virtual method 'void com.iproov.sdk.graphics.iproov.for.break.do(float)' on a null object reference`
 
