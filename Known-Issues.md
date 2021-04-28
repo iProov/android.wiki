@@ -14,6 +14,10 @@ Fixing this issue requires architectural changes to the iProov SDK and min SDK l
 
 Seems to affect Huawei P30 Lite only. Unknown steps to reproduce, this is currently under investigation.
 
+#### MOB-591: Claim won't start on Sony Xperia XA1
+
+There is a known issue where the SDK is unable to find a face, and therefore the claim is unable to start. At present this is only known to affect the Sony Xperia XA1, and only Sony software version 48.1.A.2.112, however it is quite possible that other devices/software versions are also affected. This issue will be fixed in the next release.
+
 > 💡 If you have any additional insights to provide regarding the above issues, please [contact support](mailto:support@iproov.com), referencing the MOB number.
 
 ## Increased false-reject rate for Liveness Assurance in SDK v6.2.0 to v6.3.1 (inclusive)
