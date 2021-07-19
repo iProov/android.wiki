@@ -3,10 +3,6 @@
 ### Support dropped for API Level 19
 ​
 Minimum SDK version has been increased to Android API 21 (Lollipop), this removes use of insecure TLS Versions
-​
-### Kotlin Dependency
-
-We now use Kotlin in the SDK and therefore no longer support Java-only apps.
 
 ### Changes to UI customization options
 ​
@@ -27,17 +23,17 @@ The following options have been removed:
 | Removed options |
 |-----------------|
 | `Options.network.disableCertificatePinning`* |
-| `Options.useLegacyConnectingUI` |
-| `Options.loadingTintColor` |
+| `Options.ui.useLegacyConnectingUI` |
+| `Options.ui.loadingTintColor` |
 | `Options.ui.scanLineDisabled` |
-​
 
-\* Pinning can be disabled by passing an empty array into `options.network.certificates`
+
+\* Pinning can be disabled by passing an empty array into `Options.network.certificates`
 
 ### Exceptions
 
 * `IProov.keyPair.sign` method now throws an `IProovException` instead of `KeyStoreManagerException`
-* `KeyStoreManagerExceptions`, `LightingModelException` and `EncoderException` have been removed and are represented by `UnexpectedErrorException`
+* `KeyStoreManagerException`, `LightingModelException` and `EncoderException` have been removed and are represented by `UnexpectedErrorException`
 ​
 ### Localisation changes
 ​
