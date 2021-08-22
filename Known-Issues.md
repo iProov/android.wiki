@@ -12,7 +12,7 @@ We are currently investigating.
 
 > 💡 If you have any additional insights to provide regarding the above issues, please [contact support](mailto:support@iproov.com), referencing the MOB number.
 
-## Known issues in the previous SDK versions
+## Known issues in previous SDK versions
 
 ### MOB-623: Slow completion times in SDK versions prior to v6.5.2
 
