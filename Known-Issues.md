@@ -4,7 +4,19 @@
 
 Seems to affect Huawei P30 Lite only. Unknown steps to reproduce, this is currently under investigation.
 
+#### MOB-671: `call to OpenGL ES API with no current context (logged once per thread)`
+
+Fatal issue in SDK v7.0.0 - v7.0.2 which seems to affect certain implementations only.
+
+We are currently investigating.
+
 > 💡 If you have any additional insights to provide regarding the above issues, please [contact support](mailto:support@iproov.com), referencing the MOB number.
+
+## Slow streaming speed in SDK versions prior to v6.5.2
+
+SDK v6.5.2 resolves an issue where devices with a StrongBox keystore would take an excessive amount of time to complete.
+
+A list of the affected devices can be found [here](https://www.android-device-security.org/client/datatable?sba=true). All customers are advised to upgrade to v6.5.2 or newer.
 
 ## Increased false-reject rate for Liveness Assurance in SDK v6.2.0 to v6.3.1 (inclusive)
 
