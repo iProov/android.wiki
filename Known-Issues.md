@@ -14,13 +14,13 @@ We are currently investigating.
 
 ## Known issues in previous SDK versions
 
-### MOB-623: Slow completion times in SDK versions prior to v6.5.2
+#### MOB-623: Slow completion times in SDK versions prior to v6.5.2
 
 SDK v6.5.2 resolves an issue where devices with a StrongBox keystore would take an excessive amount of time to complete.
 
 A list of the affected devices can be found [here](https://www.android-device-security.org/client/datatable?sba=true). All customers are advised to upgrade to v6.5.2 or newer.
 
-### Increased false-reject rate for Liveness Assurance in SDK v6.2.0 to v6.3.1 (inclusive)
+#### Increased false-reject rate for Liveness Assurance in SDK v6.2.0 to v6.3.1 (inclusive)
 
 SDK v6.4.0 resolves an issue where the streamed video quality could be lower than expected, resulting in an increased false-reject rate for Liveness Assurance claims. All customers are advised to upgrade to v6.4.0 or newer.
 
