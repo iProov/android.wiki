@@ -4,15 +4,15 @@
 
 Seems to affect Huawei P30 Lite only. Unknown steps to reproduce, this is currently under investigation.
 
-#### MOB-671: `call to OpenGL ES API with no current context (logged once per thread)`
-
-Fatal issue in SDK v7.0.0 - v7.0.2 which seems to affect certain implementations only.
-
-We are currently investigating.
-
 > 💡 If you have any additional insights to provide regarding the above issues, please [contact support](mailto:support@iproov.com), referencing the MOB number.
 
 ## Known issues in previous SDK versions
+
+#### MOB-671: `call to OpenGL ES API with no current context (logged once per thread)` in SDK v7.0.0-7.0.2
+
+Fatal issue in SDK v7.0.0 - v7.0.2 which would cause the SDK to crash on launch where `minSdkVersion` of the app was sent to API Level 23 or above.
+
+The issue was fixed in SDK v7.0.3.
 
 #### MOB-623: Slow completion times in SDK versions prior to v6.5.2
 
