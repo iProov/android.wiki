@@ -23,34 +23,13 @@ If that's the case you should use okhttp 3.14.7, as the bug was fixed in that ve
 Generally you should not find any issue if this is the case. If still you have an issue in this scenario, then it is likely that you have a dependency that is forcing a version of okhttp higher than 3.12.12.
 Nevertheless, if that's the case you will have minSDK 21 instead and your app would crash in API 19. Everything should work as expected once you fix it to be a truly minSDK 19 app.
 
-### SDK above v6.2.1
+### SDK v6.3.0 and above
 
-We are soon releasing a new version with an updated direct dependency and that brings our indirect dependency of okhttp3 up to 3.12.12 by default.
+v6.3.0 has an updated direct dependency and that brings our indirect dependency of okhttp3 up to 3.12.12 by default.
 
 ## What is the size impact of the Android SDK?
 
 We know that SDK size impact is an important factor, and we continue to do everything we can to pack iProov's advanced technologies into as small a payload as possible. We get asked this question quite a bit, and it's a hard one to answer.
-
-**The short answer:** It depends. Approximately 500 KB in typical cases.
-
-**The long answer:**
-
-When assessing the size impact, a key aspect will be to consider how many (if any) dependencies are shared between the iProov SDK and your app.
-
-The iProov Android SDK has the following dependency tree:
-
-```
-+--- io.socket:socket.io-client:0.9.0
-|    \--- io.socket:engine.io-client:0.9.0
-|         \--- com.squareup.okhttp3:okhttp:3.8.1
-|              \--- com.squareup.okio:okio:1.13.0
-+--- com.android.support:appcompat-v7:28.0.0
-|    \--- (Dependency tree truncated)
-+--- com.android.support:exifinterface:28.0.0
-     \--- com.android.support:support-annotations:28.0.0
-```
-
-So if for example your app already uses OkHttp (or another library which depends on OkHttp, such as Retrofit), or the Support Libraries, or uses Jetifier to convert to AndroidX, it will cause a difference in the size impact that the SDK will have on your app.
 
 In addition, app downloads from Google Play are compressed, which further reduces the SDK size impact.
 
@@ -62,11 +41,13 @@ A. Produce a basic app with the iProov SDK included, and generate an APK
 
 B. Modify the same app to remove the iProov SDK, and generate an APK
 
-We then analyzed both SDKs using the built-in Android Studio tools, which showed that the addition of the iProov SDK added approximately **500 KB** to the download size of the APK.
+The following are approximate sizes for the various iProov SDK libraries (using v7.0.3):
+
++ iproov 500kB
++ iproov-blazeface 3.6MB
++ iproov-mlkit 12Mb
 
 > NOTE: This does not include the addition of the optional iProov Firebase module (not required by most customers). The Firebase module itself is extremely lightweight and just acts as a thin wrapper around Firebase, so almost the entire size impact of adding Firebase will come from Google's Firebase library itself.
-
-_These calculations were performed in February 2020 using Android Studio 3.5.3 and are correct as of iProov SDK 5.0.0._
 
 ## Why is the camera preview so slow?
 
@@ -76,9 +57,9 @@ You should also ensure you are not running the SDK with the Android Studio debug
 
 ## Does the SDK support AndroidX?
 
-iProov Android SDK 6.0+ uses AndroidX, therefore if using the latest versions of the Android SDK, you must use AndroidX.
+iProov Android SDK 6.0+ uses AndroidX, therefore you must use AndroidX.
 
-If you are still using Android Support Libraries, you must continue to use iProov Android SDK 5.x (deprecated). We would encourage you to move to AndroidX as soon as possible.
+If you are still using Android Support Libraries, you must continue to use iProov Android SDK 5.x (no longer supported). We would encourage you to move to AndroidX as soon as possible.
 
 ## What is `option.ui.activityCompatibilityRequestCode`?
 
