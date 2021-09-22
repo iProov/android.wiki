@@ -1,3 +1,7 @@
+## When do camera permissions expire?
+
+As of Android 11, apps will find their runtime permissions expiring, requiring the user to allow them again. This is not a problem because iProov checks for permissions on every scan and follows the correct procedure to request access.
+
 ## Issues with okhttp3 Dependency
 
 ### SDK v6.2.1 and below
