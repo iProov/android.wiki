@@ -25,6 +25,7 @@ class MainActivityKotlin : AppCompatActivity() {
 
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
+        webView.settings.mediaPlaybackRequiresUserGesture = false
         webView.webViewClient = WebViewClient()
         webView.webChromeClient = object : WebChromeClient() {
             var customView: View? = null
