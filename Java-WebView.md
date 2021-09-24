@@ -34,6 +34,7 @@ public class MainActivity extends AppCompatActivity {
         webView = findViewById(R.id.webView);
         webView.getSettings().setJavaScriptEnabled(true);
         webView.getSettings().setDomStorageEnabled(true);
+        webView.getSettings().setMediaPlaybackRequiresUserGesture(false);
         webView.setWebViewClient(new WebViewClient());
         //This is really important part. Our custom implementation of chrome client will allow webView to go full screen,
         //and will restore the same state of host app after we exit from full screen mode.
