@@ -41,17 +41,19 @@ Since the size impact of the iProov SDK depends heavily upon the configuration o
 
 However, to provide a rough estimate, we followed the following procedure:
 
-A. Produce a basic app with the iProov SDK included, and generate an APK
+A. Produce a basic app and generate an APK.
 
-B. Modify the same app to remove the iProov SDK, and generate an APK
+B. Modify the same app to with the iProov SDK included, and generate an new APK
 
-The following are approximate sizes for the various iProov SDK libraries (using v7.0.3):
+Installing each time onto the same device and reading the "app info" we can determine the size impacts.
 
-+ iproov 500kB
-+ iproov-blazeface 3.6MB
-+ iproov-mlkit 12Mb
+The following are approximate increases in app sizes when selecting different face detectors:
 
-> NOTE: This does not include the addition of the optional iProov Firebase module (not required by most customers). The Firebase module itself is extremely lightweight and just acts as a thin wrapper around Firebase, so almost the entire size impact of adding Firebase will come from Google's Firebase library itself.
+| Face detector | apks | Total Size |
+|-|-|-|
+| Classic | iproov | +700 KB |
+| Blazeface | iproov & iproov-blazeface | +3.7 MB |
+| MLKit | iproov & iproov-mlkit | +21.3 MB |
 
 ## Why is the camera preview so slow?
 
