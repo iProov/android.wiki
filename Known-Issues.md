@@ -4,6 +4,10 @@
 
 Seems to affect Huawei P30 Lite only. Unknown steps to reproduce, this is currently under investigation.
 
+#### Android 12: android.permission.HIGH_SAMPLING_RATE_SENSORS is required
+
+This permission will be in the next release. You should add this to your manifest for SDK version 7.0.3 or earlier.
+
 > 💡 If you have any additional insights to provide regarding the above issues, please [contact support](mailto:support@iproov.com), referencing the MOB number.
 
 ## Known issues in previous SDK versions
