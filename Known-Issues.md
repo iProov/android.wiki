@@ -11,6 +11,7 @@ Seems to affect Huawei P30 Lite only. Unknown steps to reproduce, this is curren
 #### Android 12: android.permission.HIGH_SAMPLING_RATE_SENSORS is required
 
 You should add this to your manifest for SDK version 7.0.3 or earlier.
+
 This permission was removed in SDK version 7.1.0 - the permission is no longer required.
 
 #### MOB-671: `call to OpenGL ES API with no current context (logged once per thread)` in SDK v7.0.0-7.0.2
