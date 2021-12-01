@@ -12,13 +12,13 @@ Seems to affect Huawei P30 Lite only. Unknown steps to reproduce, this is curren
 
 You should add this to your manifest for SDK version 7.0.3 or earlier.
 
-This permission was removed in SDK version 7.1.0 - the permission is no longer required.
+> 💡 This permission was removed in SDK version 7.1.0 - the permission is no longer required.
 
 #### MOB-671: `call to OpenGL ES API with no current context (logged once per thread)` in SDK v7.0.0-7.0.2
 
 Fatal issue in SDK v7.0.0 - v7.0.2 which would cause the SDK to crash on launch where `minSdkVersion` of the app was sent to API Level 23 or above.
 
-The issue was fixed in SDK v7.0.3.
+> 💡 The issue was fixed in SDK v7.0.3.
 
 #### MOB-623: Slow completion times in SDK versions prior to v6.5.2
 
