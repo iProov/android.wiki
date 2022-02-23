@@ -1,3 +1,7 @@
+## Upgrading to v7.2
+
+As of 7.2.0, in the IProov.Options, `ui.promptTextColor` replaces `ui.footerTextColor`, which is now deprecated.
+
 ## Upgrading to v7.1
 
 ### Changes to certificate pinning
