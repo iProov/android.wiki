@@ -2,7 +2,9 @@
 
 As of 7.2.0, in the IProov.Options, `ui.promptTextColor` replaces `ui.footerTextColor`, which is now deprecated.
 
-Requires your module `compileSdkVersion` to be Android API 31+. If you require your `compileSdkVersion` to be 29+ you can add this to your module's `gradle.build` file in the `defaultConfig` section.
+Requires your module `compileSdkVersion` to be Android API 31+.
+
+If you require your `compileSdkVersion` to be 29+ you can add the following to your module's `gradle.build` file in the `defaultConfig` section:
 
 `configurations.all {
     resolutionStrategy { force 'androidx.appcompat:appcompat:1.3.1' }
