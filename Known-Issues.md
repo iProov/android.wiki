@@ -8,6 +8,10 @@ Seems to affect Huawei P30 Lite only. Unknown steps to reproduce, this is curren
 
 ## Known issues in previous SDK versions
 
+#### Kotlin 1.6.10 and compile target 31+
+
+SDK Version 7.2.0 updated dependencies and build requirements to Kotlin 1.6.10 and compile target 31+. This was reverted in 7.3.0.
+
 #### Android 12: android.permission.HIGH_SAMPLING_RATE_SENSORS is required
 
 You should add this to your manifest for SDK version 7.0.3 or earlier.
