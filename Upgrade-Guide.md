@@ -1,6 +1,12 @@
+## Upgrading to v7.3
+
+Reverts SDK 7.2.0 update of Kotlin 1.6.10 back to 1.5.30; also `compileSdkVersion` can be 29+ again.
+
 ## Upgrading to v7.2
 
 As of 7.2.0, in the IProov.Options, `ui.promptTextColor` replaces `ui.footerTextColor`, which is now deprecated.
+
+Uses Kotlin 1.6.10.
 
 Requires your module `compileSdkVersion` to be Android API 31+.
 
