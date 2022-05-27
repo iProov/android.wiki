@@ -1,3 +1,14 @@
+## Upgrading to v7.4
+
+There are new options added as listed below. You do not need to add these as their default states will leave you unaffected.
+- options.ui.floatingPromptRoundedCorners = true // Determines whether the floating prompt box has rounded corners or not
+- options.ui.genuinePresenceAssurance.notReadyOverlayStrokeColor = null
+- options.ui.genuinePresenceAssurance.readyOverlayStrokeColor = null
+- options.ui.genuinePresenceAssurance.notReadyFloatingPromptBackgroundColor = null
+- options.ui.genuinePresenceAssurance.readyFloatingPromptBackgroundColor = null
+- options.ui.livenessAssurance.overlayStrokeColor = null
+- options.ui.livenessAssurance.floatingPromptBackgroundColor = null
+
 ## Upgrading to v7.3
 
 Reverts SDK 7.2.0 update of Kotlin 1.6.10 back to 1.5.30; also `compileSdkVersion` can be 29+ again.
