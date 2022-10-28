@@ -1,5 +1,17 @@
 ## Known issues in the latest SDK version
 
+#### Denial of Service (DoS)
+
+- [SNYK-JAVA-ORGJSON-2841369](https://security.snyk.io/vuln/SNYK-JAVA-ORGJSON-2841369) indicates a security warning (JSON 20090211 is almost universally used). This security vulnerability concerns DoS attacks on server-side applications. This is a client-side application and thus the risk is very low.
+
+- Use this *Gradle* script snippet to exclude `org.json` from the SDK:
+
+>   ```groovy
+>   implementation('com.iproov.sdk:iproov:<VERSION>') {
+>       exclude group: 'org.json', module: 'json'
+>   }
+>   ```
+
 #### MOB-588: `NullPointerException: Attempt to invoke virtual method 'void com.iproov.sdk.graphics.iproov.for.break.do(float)' on a null object reference`
 
 Seems to affect Huawei P30 Lite only. Unknown steps to reproduce, this is currently under investigation.
