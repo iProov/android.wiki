@@ -2,7 +2,7 @@
 
 By default, the Biometrics Android SDK leverages the [Android built-in face detector](https://developer.android.com/reference/android/media/FaceDetector). This is a simple face detector and is ubiquitous in Android phones, however it is not regularly updated. iProov also supports BlazeFace and ML Kit face detectors. The table below compares face detectors.
 
-> **Note:** Alternative Face Detectors, Blazeface and ML Kit, described here are DEPRECATED.
+> **Note:** Alternative Face Detectors, Blazeface and ML Kit, described here are **Deprecated**.
 
 | Face Detector | Size Impact | Accuracy | Speed | Angles Supported | Lighting Conditions Supported | Pose Control |
 |-|-|-|-|-|-|-|
