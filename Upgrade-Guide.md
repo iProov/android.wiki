@@ -64,7 +64,7 @@ In addition to the above, the following new options have been **added**:
 |---|---|
 | `closeButton.icon` as `BitmapIcon` | A third way to define the close button image |
 | `livenessAssurance.completedOvalStrokeColor` | Color for oval stroke after LA scan completes. |
-| `surroundColor` | Color applied the area outside the oval. |
+| `surroundColor` | Color applied to the area outside the oval. |
 
 #### Changes to `filter`
 
