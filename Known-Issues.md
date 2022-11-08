@@ -1,5 +1,7 @@
 ## Known issues in the latest SDK version
 
+#### Flows variant of Example app fails to fetch a token in in SDK v8.0.0-beta
+
 #### Denial of Service (DoS)
 
 - [SNYK-JAVA-ORGJSON-2841369](https://security.snyk.io/vuln/SNYK-JAVA-ORGJSON-2841369) indicates a security warning (JSON 20090211 is almost universally used). This security vulnerability concerns DoS attacks on server-side applications. This is a client-side application and thus the risk is very low.
