@@ -1,6 +1,6 @@
 ## Known issues in the latest SDK version
 
-#### Flows variant of Example app fails to fetch a token in in SDK v8.0.0-beta
+#### Flows variant of Example app fails to fetch a token.
 
 #### Denial of Service (DoS)
 
