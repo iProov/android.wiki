@@ -4,8 +4,6 @@ The SDK now streams over WebSockets instead of Socket.IO. In practice, this mean
 
 Further guidance will be forthcoming in due course for any customers making use of reverse proxies. In the meantime, please [contact us](mailto:support@iproov.com) to discuss your requirements further.
 
-> **Note:** Due to current limitations in the beta SDK it is only currently possible to stream to our beta platform at `wss://beta.rp.secure.iproov.me/ws`. Passing any other streaming URL will result in a connection error. This limitation will be removed at the point of full production release.
-
 ### Changes to Options
 
 The structure of `Options` has been simplified and flattened. Many existing options have been re-mapped to the new hierarchy, while others have been removed as they are no longer applicable to the new user experience.
