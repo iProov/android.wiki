@@ -1,6 +1,6 @@
 ## Upgrading to the latest SDK version
 
-- [Upgrading to SDK v7.x](https://github.com/iProov/android/wiki/Upgrading-to-v8.x)
+- [Upgrading to SDK v8.x](https://github.com/iProov/android/wiki/Upgrading-to-v8.x)
 
 ## Upgrading to earlier SDK versions
 
