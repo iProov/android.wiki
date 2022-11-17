@@ -189,3 +189,7 @@ The following strings have been **removed**:
 ### Native Bridge
 
 If you are using the Android Biometrics SDK in conjunction with the Web Biometrics SDK via Native Bridge, you are recommended to upgrade to Web SDK v4.0+ as the Native Bridge protocol has been updated.
+
+### Reverse Proxies
+
+SDK v10 uses WebSockets rather than Socket.IO for network connectivity. Customers requiring additional support for reverse proxy configuration should [contact us](mailto:support@iproov.com).
