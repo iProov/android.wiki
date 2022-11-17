@@ -1,5 +1,3 @@
-## Upgrading to v8
-
 ### Streaming URL
 
 The SDK now streams over WebSockets instead of Socket.IO. In practice, this means that you should replace any references to `https://*.rp.secure.iproov.me` with `wss://*.rp.secure.iproov.me/ws` when passing the `streamingURL` parameter to `IProov.launch()`.
