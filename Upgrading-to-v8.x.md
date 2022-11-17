@@ -192,4 +192,4 @@ If you are using the Android Biometrics SDK in conjunction with the Web Biometri
 
 ### Reverse Proxies
 
-SDK v10 uses WebSockets rather than Socket.IO for network connectivity. Customers requiring additional support for reverse proxy configuration should [contact us](mailto:support@iproov.com).
+SDK v8 uses WebSockets rather than Socket.IO for network connectivity. Customers requiring additional support for reverse proxy configuration should [contact us](mailto:support@iproov.com).
