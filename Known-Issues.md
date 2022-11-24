@@ -1,6 +1,13 @@
 ## Known issues in the latest SDK version
 
-#### Flows variant of Example app fails to fetch a token.
+#### Galaxy Z Fold 2, extreme display aspect ratios in 8.0.0
+
+The Galaxy Z Fold 2 (and probably any other rare extreme aspect ratios) will experience problems in 8.0.0
+e.g. For LA, in the UNFOLDED state, the screen is very square and LA will not start
+
+#### Connected/onConnected event not sent in 8.0.0
+
+This problem will be fixed in 8.0.1
 
 #### Denial of Service (DoS)
 
