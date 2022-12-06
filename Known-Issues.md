@@ -2,7 +2,7 @@
 
 #### Connected/onConnected event not sent in 8.0.0
 
-This problem will be fixed in 8.0.1
+This problem is fixed in 8.0.1
 
 #### Denial of Service (DoS)
 
