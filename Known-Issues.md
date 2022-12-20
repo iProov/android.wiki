@@ -1,5 +1,15 @@
 ## Known issues in the latest SDK version
 
+### Proguard Files for 8.0.x
+
+This was missing in the consumer Proguard rules and MUST be added to you Proguard rules.
+We will be adding this to the consumer rules in the next release, so just for 8.0.x add these yourself:
+
+```
+-keep class com.google.protobuf.** { *; }
+-keep class com.google.protobuf.**$* { *; }
+```
+
 #### Connected/onConnected event not sent in 8.0.0
 
 This problem is fixed in 8.0.1
