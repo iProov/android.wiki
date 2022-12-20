@@ -1,6 +1,6 @@
 ### Proguard Files for 8.0.x
 
-This was missing in the consumer Proguard rules and MUST be added to you Proguard rules.
+This was missing in the consumer Proguard rules and MUST be added to your Proguard rules.
 We will be adding this to the consumer rules in the next release, so just for 8.0.x add these yourself:
 
 ```
