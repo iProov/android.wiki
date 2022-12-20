@@ -1,3 +1,13 @@
+### Proguard Files for 8.0.x
+
+This was missing in the consumer Proguard rules and MUST be added to you Proguard rules.
+We will be adding this to the consumer rules in the next release, so just for 8.0.x add these yourself:
+
+```
+-keep class com.google.protobuf.** { *; }
+-keep class com.google.protobuf.**$* { *; }
+```
+
 ### Streaming URL
 
 The SDK now streams over WebSockets instead of Socket.IO. In practice, this means that you should replace any references to `https://*.rp.secure.iproov.me` with `wss://*.rp.secure.iproov.me/ws` when passing the `streamingURL` parameter to `IProov.launch()`.
