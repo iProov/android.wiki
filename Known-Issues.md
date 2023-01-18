@@ -10,6 +10,9 @@ We will be adding this to the consumer rules in the next release, so just for 8.
 -keep class com.google.protobuf.**$* { *; }
 ```
 
+Protobuf-java has been replaced by protobuf-javalite in 8.1.0 so this problem goes away.
+Also consumer proguard rules have been updated.
+
 #### Connected/onConnected event not sent in 8.0.0
 
 This problem is fixed in 8.0.1
