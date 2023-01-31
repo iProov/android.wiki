@@ -37,6 +37,15 @@ Seems to affect Huawei P30 Lite only. Unknown steps to reproduce, this is curren
 
 ## Known issues in previous SDK versions
 
+#### 7.x and below "singleInstance" Error
+
+There are times where the following error is produced erroneously:
+
+> Caused by java.lang.IllegalStateException
+> Error launching iProov. A common cause of this error is launching iProov from an Activity with android:launchMode="singleInstance". Please either change the launchMode in AndroidManifest.xml, or consider using Option.ui.activityCompatibilityRequestCode and read the FAQ (https://github.com/iProov/android/wiki/Frequently-Asked-Questions).
+
+This happens rarely and is fixed in version 8.x+
+
 #### Kotlin 1.6.10 and compile target 31+
 
 SDK Version 7.2.0 updated dependencies and build requirements to Kotlin 1.6.10 and compile target 31+. This was reverted in 7.3.0.
