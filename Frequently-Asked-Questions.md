@@ -69,7 +69,9 @@ If you are still using Android Support Libraries, you must continue to use iProo
 
 ## What is `option.ui.activityCompatibilityRequestCode`?
 
-This option was introduced in SDK v5.2.3.
+This option was introduced in SDK v5.2.3, and removed in 8.0.0.
+
+Sometimes this error is erroneously triggered in pre 8.x versions for other reasons that are fixed in 8.x+.
 
 For most cases, leave this value as `null` (default).
 
