@@ -1,3 +1,7 @@
+### Upgrading to a new pinned certificate patch version
+
+Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use passed Dec 2023
+
 ## Upgrading to the latest SDK version
 
 - [Upgrading to SDK v8.x](https://github.com/iProov/android/wiki/Upgrading-to-v8.x)
