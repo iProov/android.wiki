@@ -1,3 +1,7 @@
+## How to I update to the new pinned certificate?
+
+Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use passed Dec 2023
+
 ## When do camera permissions expire?
 
 As of Android 11, apps will find their runtime permissions expiring, requiring the user to allow them again. This is not a problem because iProov checks for permissions on every scan and follows the correct procedure to request access.
