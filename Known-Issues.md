@@ -1,5 +1,9 @@
 ## Known issues in the latest SDK version
 
+### New pinned certificate patches
+
+Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use passed Dec 2023
+
 ### Proguard Files for 8.0.x
 
 This was missing in the consumer Proguard rules and MUST be added to your Proguard rules.
