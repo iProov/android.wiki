@@ -1,6 +1,6 @@
 ## How to I update to the new pinned certificate?
 
-Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use passed Dec 2023
+Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use past Dec 2023
 
 ## When do camera permissions expire?
 
