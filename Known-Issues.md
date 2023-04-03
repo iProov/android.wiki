@@ -2,7 +2,7 @@
 
 ### New pinned certificate patches
 
-Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use passed Dec 2023
+Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use past Dec 2023
 
 ### Proguard Files for 8.0.x
 
