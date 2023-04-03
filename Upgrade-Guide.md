@@ -1,4 +1,4 @@
-### Upgrading to a new pinned certificate patch version
+## Upgrading to a new pinned certificate patch version
 
 Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use passed Dec 2023
 
