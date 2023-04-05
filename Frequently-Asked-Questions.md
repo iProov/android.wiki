@@ -51,13 +51,13 @@ B. Modify the same app to with the iProov SDK included, and generate an new APK
 
 Installing each time onto the same device and reading the "app info" we can determine the size impacts.
 
-The following are approximate increases in app sizes when selecting each face detector and including only their required aar library dependencies. This test was done on v7.0.3.
+The following are approximate increases in app sizes when selecting each face detector and including only their required aar library dependencies. This test was done on v8.3.1 and v8.1.1.
 
 | Face detector | AARs added | App size increase |
 |-|-|-|
-| Classic | iproov | 700 KB |
-| Blazeface | iproov + iproov-blazeface | 3.7 MB |
-| MLKit | iproov + iproov-mlkit | 21.3 MB |
+| Classic | iproov | 1.3MB |
+| Blazeface | iproov + iproov-blazeface | 4.9 MB |
+| MLKit | iproov + iproov-mlkit | 20.8 MB |
 
 ## Why is the camera preview so slow?
 
