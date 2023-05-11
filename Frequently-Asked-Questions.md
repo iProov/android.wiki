@@ -82,3 +82,19 @@ For most cases, leave this value as `null` (default).
 In some cases, you might want the iProov Activity to be started using `startActivityForResult()` instead of `startActivity()`. Typically, this is because your Activity has `launchMode="singleInstance"` set in the manifest, due to a strange side-effect of how `singleInstance` Activities are handled in Android. Note: This is strongly discouraged by both Google and iProov!
 
 If you must use `singleInstance` for whatever reason, then ensure that you pass your calling Activity as the context to `IProov.launch()` and set a value for `options.ui.activityCompatibilityRequestCode`, which will be the `requestCode` for the result. This allows you to identify (and ignore) the result from iProov (which is always zero) in `onActivityResult()` if you have already implemented it.
+
+## Using iProov SDK on a dynamic feature
+
+If you are using [Play Feature Delivery](https://developer.android.com/guide/playcore/feature-delivery) in your app and iProov is part of one of your dynamic features, you need to consider the following.
+
+When building your app, the iProov SDK's `AndroidManifest.xml` is merged with your module's `AndroidManifest.xml` file. Then, the manifest file of each module is merged into the app's module. At this point in the process, while the manifests are being merged, the resources from the `style.xml` files of the iProov SDK are not available to the app's module, which causes the following error:
+
+
+>Android resource linking failed
+<br><path_to_your_app>/app/build/intermediates/packaged_manifests/debug/AndroidManifest.xml
+<br>error: resource style/iproov__AppTheme (aka <package_name>:style/iproov__AppTheme) not found.
+
+To avoid this problem, include the following style in your app's module `themes.xml` file so the resource is available for this module when manifests are merged.
+```xml
+<style name="iproov__AppTheme" />
+```
