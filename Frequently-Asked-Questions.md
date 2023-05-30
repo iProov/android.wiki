@@ -4,7 +4,7 @@ From Android 10, Dark Mode introduced a way to change the system colours on the 
 Normally, iProov does not need to consider configuration changes since it does not allow rotation during a scan.
 It was possible, albeit unlikely, that someone could start a scan then change dark/light mode causing a crash.
 This has been fixed in the following places:
-* 7.5.2 - this hot fix, which requires a special maven path: `maven { url "https://raw.githubusercontent.com/iProov/android/patch752/maven/" }`
+* 7.5.2 - this hot fix, which requires a special repository maven path: `maven { url "https://raw.githubusercontent.com/iProov/android/patch752/maven/" }`
 * 8.4.1 (and all subsequent versions)
 
 To avoid the activity to re-create in your own apps, just include android:configChanges="uiMode" for the Activity in the Manifest.xml.
