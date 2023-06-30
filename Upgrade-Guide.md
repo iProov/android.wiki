@@ -19,7 +19,7 @@ dependencies {
 }
 
 repositories {
-    maven { url 'https://raw.githubusercontent.com/iProov/android/patch-832/maven/' }
+    maven { url 'https://raw.githubusercontent.com/iProov/android/patch832/maven/' }
 }
 ```
 
