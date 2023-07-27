@@ -1,7 +1,3 @@
-## Upgrading to a new pinned certificate patch version
-
-Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use past Dec 2023
-
 ## Generally upgrading iProov SDK over the version supplied by our Partner
 
 This situation is in consideration of a partner library wrapping the iProov SDK in their own SDK to be consumed by an end-integrator app.
@@ -37,3 +33,8 @@ For details on upgrading to earlier SDK versions, consult the following:
 - [Upgrading to SDK v7.x](https://github.com/iProov/android/wiki/Upgrading-to-v7.x)
 - [Upgrading to SDK v6.x](https://github.com/iProov/android/wiki/Upgrading-to-v6.x)
 - [Upgrading to SDK v5.x and earlier](https://github.com/iProov/android/wiki/Upgrading-to-v5.x-and-earlier)
+
+## Upgrading to a new pinned certificate patch version
+
+Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use past Dec 2023
+
