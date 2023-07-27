@@ -16,4 +16,4 @@ From 9.x, the two Failure codes "user_timeout" and "not_supported" will be recei
 
 ### Alternative Face Detectors have been removed
 
-It was determined that the alternative face detectors "Blazeface" and "ML-Kit" were too large and not being used, so this feature was previously deprecated. In 9.x, this option `faceDetector` and the two additional libraries have been removed.
+It was determined that the alternative face detectors "Blazeface" and "ML-Kit" were too large and not being used, so this feature was previously [deprecated](https://github.com/iProov/android/wiki/Alternative-Face-Detectors-(Deprecated-in-v8)). In 9.x, this option `faceDetector` and the two additional libraries have been removed.
