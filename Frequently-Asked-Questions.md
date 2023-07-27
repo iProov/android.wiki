@@ -68,8 +68,8 @@ The following are approximate increases in app sizes when selecting each face de
 | Face detector | AARs added | App size increase |
 |-|-|-|
 | Classic | iproov | 1.3MB |
-| Blazeface | iproov + iproov-blazeface | 4.9 MB |
-| MLKit | iproov + iproov-mlkit | 20.8 MB |
+| ~Blazeface~ | ~iproov + iproov-blazeface~ | ~4.9 MB~ |
+| ~MLKit~ | ~iproov + iproov-mlkit~ | ~20.8 MB~ |
 
 ## Why is the camera preview so slow?
 
