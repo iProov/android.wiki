@@ -1,6 +1,6 @@
 ### Updating Options
 
-Options has changed from a data class to a class. This makes it easier for us to add new features in a non-breaking way between major releases. Thus, in version 9.x you will need to change to using an empty constructor (e.g. `Options()`) and assign top level values using dot-field assignments instead.
+Options has changed from a data class to a class. This makes it easier for us to add new features in a non-breaking way between major releases. Thus, in version 9.x you will need to change to using an empty constructor (e.g. `Options()`) and assign top level values using dot-field assignments instead. Also, in 9.x, we have removed the deprecated "pose" values from the GPA options (maxRoll, maxPitch and maxYaw), which were only used by the ML-Kit Face Detector (also removed, see below).
 
 ### Moved to Subject Public Key Info (SPKI) for SSL Certificate Pinning
 
