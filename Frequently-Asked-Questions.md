@@ -1,3 +1,13 @@
+## CVE-2023-3635
+
+The problem reported in this CVE (https://nvd.nist.gov/vuln/detail/CVE-2023-3635) is fixed on version 3.4.0 of the okio library [here](https://github.com/square/okio/pull/1280#issuecomment-1641386749).
+
+You can upgrade the library to version 3.4.0 by adding the following to your build.gradle file
+
+```implementation 'com.squareup.okio:okio:3.4.0'```
+
+Be aware that this version of the okio library requires your app to be using kotlin version `1.8.0`.
+
 ## Dark Mode changes
 
 From Android 10, Dark Mode introduced a way to change the system colours on the fly.
