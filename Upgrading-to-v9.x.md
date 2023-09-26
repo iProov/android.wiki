@@ -22,7 +22,7 @@ From 9.x, the two Failure codes "user_timeout" and "not_supported" will be recei
 
 ### New UX/UI for GPA
 
-There is a new oval animation. The `Options.genuinePresenceAssurance.readyOvalStrokeColor` color no longer applies to a full ring at "ready" but instead grows like a progress indicator "ring" through "readiness" and "flashing".
+There is a new oval animation. The `Options.genuinePresenceAssurance.readyOvalStrokeColor` color no longer applies to a full ring at "ready" but instead grows like a circular progress indicator through "readiness" and "flashing".
 
 ### New UX/UI for LA
 
@@ -52,5 +52,5 @@ Caveat: this declares support for the new codes in the SDK. It does NOT define w
 
 It was determined that the alternative face detectors "Blazeface" and "ML-Kit" were too large and not being used, so this feature was previously deprecated.
 
-In 9.x, the option `faceDetector` and the two additional libraries `iproov-blazeface` and `iproov-mlkit` have been removed.
-Also the options, `genuinePresenceAssurance.maxYaw`, `genuinePresenceAssurance.maxRoll` and `genuinePresenceAssurance.maxPitch` were removed.
+In 9.x, the deprecated option `faceDetector` and the two additional libraries `iproov-blazeface` and `iproov-mlkit` have been removed.
+Also the "pose" options (for MLKit only), `genuinePresenceAssurance.maxYaw`, `genuinePresenceAssurance.maxRoll` and `genuinePresenceAssurance.maxPitch` were removed.
