@@ -22,11 +22,11 @@ From 9.x, the two Failure codes "user_timeout" and "not_supported" will be recei
 
 ### New UX/UI for GPA
 
-There is a new oval animation. The `Options.genuinePresenceAssurance.readyOvalStrokeColor` color no longer applies to a full ring at "ready" but instead grows like a circular progress indicator through "readiness" and "flashing".
+There is a new UX/UI animation for GPA: the `Options.genuinePresenceAssurance.readyOvalStrokeColor` no longer appears as a full ring at "ready" but progresses as a user goes through the claim, to communicate how much they have left to complete.
 
 ### New UX/UI for LA
 
-Note that when the natural filter (clear/blur) is applied to LA, then the `surroundColor` will always be used as opaque on the new rounded mask area.
+Note that when the natural filter (clear/blur) is applied to LA, then the surroundColor will always be used as opaque on the new background crop.
 
 ### New Failure Codes for LA
 
