@@ -1,8 +1,10 @@
-## Known issues in the latest SDK version
+## Known issues in the latest SDK version (9.x)
 
 ### Version 9.0.0 should not be used. Please use 9.0.1 and above
 
 Please use the latest version available. In this case, an unexpected problem with 9.0.0 means we strongly recommend not using it, and instead use 9.0.1 and above.
+
+## Known issues in previous SDK versions (8.x and below)
 
 ### New pinned certificate patches
 
@@ -42,8 +44,6 @@ This problem is fixed in 8.0.1
 Seems to affect Huawei P30 Lite only. Unknown steps to reproduce, this is currently under investigation.
 
 > 💡 If you have any additional insights to provide regarding the above issues, please [contact support](mailto:support@iproov.com), referencing the MOB number.
-
-## Known issues in previous SDK versions
 
 #### 7.x and below "singleInstance" Error
 
