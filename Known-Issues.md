@@ -1,5 +1,9 @@
 ## Known issues in the latest SDK version
 
+### Version 9.0.0 should not be used. Please use 9.0.1 and above
+
+Please use the latest version available. In this case, an unexpected problem with 9.0.0 means we strongly recommend not using it, and instead use 9.0.1 and above.
+
 ### New pinned certificate patches
 
 Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use past Dec 2023
