@@ -27,7 +27,7 @@ You need to integrate the iProov Web SDK into your app's webpage(s). Follow the 
 
 ### Installation (app)
 
-You need to add the iProov Android SDK to your native app. Follow the installation instructions [here](https://github.com/iProov/android#-installation).
+You need to add the iProov Android SDK to your native app. Follow the installation instructions [here](https://github.com/iProov/android#install-the-sdk).
 
 >  NOTE: You only need to follow the "Installation" instructions, not "Get Started".
 
