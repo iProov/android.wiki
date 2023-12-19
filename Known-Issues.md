@@ -1,5 +1,14 @@
 ## Known issues in the latest SDK version (9.x)
 
+### Proguard Issues Sometimes (in 9.0.0, 9.0.1, and 9.0.2)
+
+Some customers have needed to add the following Proguard rules to overcome issues when obfuscating their app. This problem only happens with SDK 9.0.0, 9.0.1, and 9.0.2. In future releases, this will be in our consumer rules for your convenience.
+
+```
+-keep class kotlin.** { *; }
+-keep class kotlinx.** { *; }
+```
+
 ### Version 9.0.0 should not be used. Please use 9.0.1 and above
 
 Please use the latest version available. In this case, an unexpected problem with 9.0.0 means we strongly recommend not using it, and instead use 9.0.1 and above.
