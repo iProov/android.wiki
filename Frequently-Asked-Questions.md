@@ -3,7 +3,7 @@
 The normal `IProovState` responses of Connecting, Connected, Progress, etc will not help here.
 And end-integrator can of course simply hook into their own Activity lifecycle to know when the iProov Activity has started and stopped.
 For library developers, this option is not available.
-For just this use-case, we have a solution: create a class that implements `ActivityLifecycleCallbacks` and use `(context.applicationContext as Application).registerActivityLifecycleCallbacks(this)`, and its related unregister variant, to hook into the lifecycle events of any current Activity.
+For just this use-case, we have a solution: create a class that implements `ActivityLifecycleCallbacks` and use `(context.applicationContext as Application).registerActivityLifecycleCallbacks(this)`, and its related unregister variant, to hook into the lifecycle events of any current Activity. You would be looking for any of these four iProov Activities: `FullPortraitActivity`, `FullLandscapeActivity`, `FullReversePortraitActivity`, `FullReverseLandscapeActivity`. You might also like to realise that once the iProov Activity enters the lifecyle state of Pause, it will NOT return. This is because any attempt by the user to switch apps (causing the pause) is considered a user-cancelation by iProov.
 
 ## CVE-2023-3635
 
