@@ -1,3 +1,10 @@
+## Library Vendors wanting to know when iProov UI has started/ended
+
+The normal `IProovState` responses of Connecting, Connected, Progress, etc will not help here.
+And end-integrator can of course simply hook into their own Activity lifecycle to know when the iProov Activity has started and stopped.
+For library developers, this option is not available.
+For just this use-case, we have a solution: create a class that implements `ActivityLifecycleCallbacks` and use `(context.applicationContext as Application).registerActivityLifecycleCallbacks(this)`, and its related unregister variant, to hook into the lifecycle events of any current Activity.
+
 ## CVE-2023-3635
 
 The problem reported in this CVE (https://nvd.nist.gov/vuln/detail/CVE-2023-3635) is fixed on version 3.4.0 of the okio library [here](https://github.com/square/okio/pull/1280#issuecomment-1641386749).
