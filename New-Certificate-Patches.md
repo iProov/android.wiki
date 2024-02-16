@@ -1,16 +1,16 @@
-# Certificate Pinning Updates to the iProov Android Biometric SDK
+# Certificate Pinning Updates to the iProov Android Biometric SDK - Feb 2024
 
 If you are using iProov directly or indirectly in your app or library then you can immediately update to a newer patch version laid out below.
 
 ## Why do I need to?
 
-If your connection does not use a reverse proxy then our default pinned certificates become invalid on 9th Dec 2023.
+If your connection does not use a reverse proxy then our default pinned certificates become invalid on 28th Dec 2024.
 
 All apps will no longer be able to use iProov without this update.
 
 Don't worry, even if you are using a reverse proxy or don't know, this update will not affect that, so you can add the version safely either way.
 
-The patch versions below simply have a new certificate added to our default certificates, which extends your uninterrupted service until 2027.
+The patch versions below simply adds new certificates to our default certificates.
 
 ## How do I update?
 
@@ -22,19 +22,16 @@ Then you can pick the next highest version listed below and add the one line men
 
 ## Patches available
 
-- 6.4.3
-- 6.5.3
-- 7.1.1
-- 7.3.1
-- 7.5.1
+- 8.5.1
+- 9.0.3
 
-### Add this line to your app/module build script (change version to suit)
+### For 9.0.3 - this is the latest release on master so just add it in the normal way as follows
 
-`implementation 'com.iproov.sdk:iproov:6.4.3’`
+`implementation 'com.iproov.sdk:iproov:9.0.3’`
 
-### Add these lines to your repositories section in your build script
+### IMPORTANT For 8.5.1 you will need to access the special branch it is in using the following
 
-IMPORTANT: note these patches are in a "patches" branch and NOT on "master" hence "/patches/" in the url below. If you have code similar to below it is likely to have "/master/" instead and will need to be changed for these versions only.
+`implementation 'com.iproov.sdk:iproov:8.5.1’`
 
 ```
 repositories {
