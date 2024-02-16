@@ -36,5 +36,5 @@ repositories {
 
 ## Upgrading to a new pinned certificate patch version
 
-Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use past Dec 2023
+Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use past Dec 2024
 
