@@ -1,3 +1,7 @@
+## How to I update to the new pinned certificate?
+
+Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use past Dec 2024
+
 ## Library Vendors wanting to know when iProov UI has started/ended
 
 The normal `IProovState` responses of Connecting, Connected, Progress, etc will not help here.
@@ -26,10 +30,6 @@ This has been fixed in the following places:
 
 To avoid the activity to re-create in your own apps, just include android:configChanges="uiMode" for the Activity in the Manifest.xml.
 
-
-## How to I update to the new pinned certificate?
-
-Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use past Dec 2023
 
 ## When do camera permissions expire?
 
