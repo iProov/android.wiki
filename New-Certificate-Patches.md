@@ -36,7 +36,7 @@ Then you can pick the next highest version listed below and add the one line men
 ```
 repositories {
    maven {
-      url "https://raw.githubusercontent.com/iProov/android/patches/maven/"
+      url "https://raw.githubusercontent.com/iProov/android/patch851/maven/"
    }
 }
 ```
