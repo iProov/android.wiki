@@ -1,5 +1,9 @@
 ## Known issues in the latest SDK version (9.x)
 
+### New pinned certificates patched (in 9.0.3)
+
+Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use past Dec 2024
+
 ### Proguard Issues Sometimes (in 9.0.0, 9.0.1, and 9.0.2)
 
 Some customers have needed to add the following Proguard rules to overcome issues when obfuscating their app. This problem only happens with SDK 9.0.0, 9.0.1, and 9.0.2. In future releases, this will be in our consumer rules for your convenience.
@@ -17,7 +21,7 @@ Please use the latest version available. In this case, an unexpected problem wit
 
 ### New pinned certificate patches
 
-Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use past Dec 2023
+Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use past Dec 2024
 
 ### Proguard Files for 8.0.x
 
