@@ -22,21 +22,21 @@ Then you can pick the next highest version listed below and add the one line men
 
 ## Patches available
 
-- 8.5.1
+- 8.5.2
 - 9.0.3
 
 ### For 9.0.3 - this is the latest release on master so just add it in the normal way as follows
 
 `implementation 'com.iproov.sdk:iproov:9.0.3’`
 
-### IMPORTANT For 8.5.1 you will need to access the special branch it is in using the following
+### IMPORTANT For 8.5.2 you will need to access the special branch it is in using the following
 
-`implementation 'com.iproov.sdk:iproov:8.5.1’`
+`implementation 'com.iproov.sdk:iproov:8.5.2’`
 
 ```
 repositories {
    maven {
-      url "https://raw.githubusercontent.com/iProov/android/patch851/maven/"
+      url "https://raw.githubusercontent.com/iProov/android/patch852/maven/"
    }
 }
 ```
