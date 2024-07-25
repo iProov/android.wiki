@@ -1,4 +1,8 @@
-## Known issues in the latest SDK version (9.x)
+## Known issues in the latest SDK version (10.x)
+
+### Android 15 on 16KB devices is not yet supported in 10.0.0
+
+The next release will support the new Android 15 16KB block size. We are thoroughly testing this now.
 
 ### New pinned certificates patched (in 9.0.3)
 
