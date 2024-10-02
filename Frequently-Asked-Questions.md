@@ -1,3 +1,7 @@
+## What is ConsentRequiredException?
+
+This new error is not for general use cases but only for iProov internal use. Integrators will never see it on their SPs.
+
 ## How to I update to the new pinned certificate?
 
 Please look at [this page](https://github.com/iProov/android/wiki/New-Certificate-Patches) about updating for use past Dec 2024
