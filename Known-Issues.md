@@ -1,8 +1,8 @@
 ## Known issues in the latest SDK version (10.x)
 
-### Android 15 on 16KB devices is not yet supported
+### Android 15 on 16KB devices
 
-We expect it to be supported in an upcoming release and patch release.
+This has now been supported as of 10.2.0 onwards.
 
 ### New pinned certificates patched (in 9.0.3)
 
