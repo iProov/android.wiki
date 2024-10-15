@@ -2,7 +2,19 @@
 
 ### Android 15 on 16KB devices
 
-This has now been supported as of 10.2.0 onwards, and in the 9.1.2 patch (you will need to use the `patch912` branch instead of `master` when specifying the iProov maven repo in your build.gradle)
+This has now been supported as of 10.2.0 onwards, and in the 9.1.2 patch.
+
+To use the 9.1.2 patch, you will need to use the `patch912` branch instead of `master` when specifying the iProov maven repo in your build.gradle as below:
+
+```
+dependencies {
+    implementation('com.iproov.sdk:iproov:9.1.2')
+}
+
+repositories {
+    maven { url 'https://raw.githubusercontent.com/iProov/android/patch912/maven/' }
+}
+```
 
 ### New pinned certificates patched (in 9.0.3)
 
