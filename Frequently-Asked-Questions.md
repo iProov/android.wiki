@@ -92,6 +92,23 @@ The following are approximate increases in app sizes when selecting each face de
 | ~Blazeface~ | ~iproov + iproov-blazeface~ | ~4.9 MB~ |
 | ~MLKit~ | ~iproov + iproov-mlkit~ | ~20.8 MB~ |
 
+### Updated sizes for 10.2.0 & 10.2.0-pf
+
+For the latest tests we start with a vanilla app and add the dependencies of the SDK and then the SDK:
+
+| New App | New App + SDK Deps | New App + SDK |
+|-|-|-|
+| 1.0 MB | 1.5 MB | 3.7 MB (10.2.0) 4.0 MB (10.2.0-pf) |
+
+Therefore we conclude that the dependencies of the SDK add 0.5 MB.
+
+Since an app that uses the SDK could already have anything from zero to all dependencies in common with the SDK then the ultimate release build size of including the SDK varies as follows:
+
+| Protobuf Variant | Min | Max |
+|-|-|-|
+| 10.2.0 (lite) | 2.2 MB | 2.7 MB |
+| 10.2.0-pf (full) | 2.5 MB | 3.0 MB |
+
 ## Why is the camera preview so slow?
 
 On some very low-end devices, the system performance is insufficient to provide a smooth iProov experience. We are always looking at optimizing the Android SDK experience on low-end devices.
