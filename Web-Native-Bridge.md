@@ -56,7 +56,7 @@ No further work is required.
      override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         nativeBridge = NativeBridge()
-        nativeBridge.install(webView, false)
+        nativeBridge!!.install(webView, false)
      }
      ```
 
@@ -64,7 +64,7 @@ No further work is required.
 
    ```kotlin
    override fun onDestroy() {
-        nativeBridge.uninstall(webView)
+        nativeBridge!!.uninstall(webView)
         nativeBridge = null
         super.onDestroy()
     }
