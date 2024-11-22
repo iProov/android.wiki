@@ -51,15 +51,25 @@ No further work is required.
 
 2. As early as possible in the `WebView's` lifecycle (e.g. in `Activity.onCreate()`) call the following:
      ```kotlin
-     IProov.nativeBridge.install(webView)
+     val nativeBridge: NativeBridge? = null
+     
+     override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        nativeBridge = NativeBridge()
+        nativeBridge.install(webView, false)
+     }
      ```
 
 3. Make sure to clean up resources at the end of your `WebView's` lifecycle (e.g. in `Activity.onDestroy()`) by calling:
 
    ```kotlin
-   IProov.nativeBridge.uninstall(webView)
+   override fun onDestroy() {
+        nativeBridge.uninstall(webView)
+        nativeBridge = null
+        super.onDestroy()
+    }
    ```
-
+> NOTE: After `uninstall` method is called on a `NativeBridge` instance, that same instance should be discarded and not used anymore. If needed, a new instance should be crated.
 ---
 
 ### Native Bridge 1.0
