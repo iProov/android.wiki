@@ -4,7 +4,7 @@ If you are using iProov directly or indirectly in your app or library then you c
 
 ## Why do I need to?
 
-If your connection does not use a reverse proxy then our default pinned certificates become invalid on 28th Dec 2024.
+If your connection does not use a reverse proxy then our default pinned certificates become invalid on 18th Dec 2024.
 
 All apps will no longer be able to use iProov without this update.
 
