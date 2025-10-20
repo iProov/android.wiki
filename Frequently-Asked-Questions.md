@@ -1,6 +1,6 @@
 ## Android 15 on 16KB devices
 
-This has now been supported as of 10.2.0 onwards, and in the 9.1.2 patch.
+Since Android 15, Android supports devices that are configured to use a page size of 16 KB ([here](https://developer.android.com/guide/practices/page-sizes)). This has now been supported as of 10.2.0 onwards, and in the 9.1.2 patch.
 
 To use the 9.1.2 patch, you will need to use the `patch912` branch instead of `master` when specifying the iProov maven repo in your build.gradle as below:
 
@@ -13,6 +13,8 @@ repositories {
     maven { url 'https://raw.githubusercontent.com/iProov/android/patch912/maven/' }
 }
 ```
+Make sure you follow the [official documentation](https://developer.android.com/guide/practices/page-sizes#build) on how to build your app to support 16KB page sizes. You can use the [command line tools](https://developer.android.com/guide/practices/page-sizes#alignment-use-tools) to verify that your application's shared libraries' ELF segments are aligned properly using 16 KB ELF alignment. If you choose to use the [check_elf_alignment script](https://developer.android.com/guide/practices/page-sizes#alignment-use-script) instead, you should modify the script to uses the `zipalign` and `llvm-objdump` tools mentioned in the [command line tools](https://developer.android.com/guide/practices/page-sizes#alignment-use-tools) section.
+
 
 ## What is ConsentRequiredException?
 
