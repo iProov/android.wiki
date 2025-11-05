@@ -8,7 +8,7 @@ If you want pinning to be performed, a certificate must be provided to the certi
 		
 If you wish to use this option, or are reverse proxying, please reach out to your Solution Architect.
 
-#### Changes to camera (Android)
+#### Changes to camera
 
 The camera option is removed. All claims will always use the FRONT camera.
 
