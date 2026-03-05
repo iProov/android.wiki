@@ -1,3 +1,9 @@
+## Known issues in SDK version (11.x)
+
+We are aware of an issue with Firebase Crashlytics Gradle plugin which will cause a build failure when `nativeUpdateSymbolsEnabled` is set to true. 
+It will be fixed in the next Firebase SDK release but in the meantime a workaround is available [here](https://github.com/firebase/firebase-android-sdk/issues/7780).
+The workaroud has to be applied at app level
+
 ## Known issues in SDK version (10.x)
 
 ### Version 10.3.2 should not be used. Please use 10.4.0 or above
