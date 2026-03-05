@@ -1,5 +1,10 @@
-## Known issues in the latest SDK version (10.x)
+## Known issues in SDK version (10.x)
 
+### Version 10.3.2 should not be used. Please use 10.4.0 or above
+
+Please use the latest version available. In this case, an unexpected problem with 10.3.2 means we strongly recommend not using it, and instead use 10.4.0 and above.
+
+## Known issues in SDK version (9.x)
 
 ### New pinned certificates patched (in 9.0.3)
 
