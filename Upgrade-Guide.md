@@ -1,11 +1,12 @@
 ## Upgrading to the latest SDK version
 
-- [Upgrading to SDK v11.x](https://github.com/iProov/android/wiki/Upgrading-to-v11.x)
+- [Upgrading to SDK v12.x](https://github.com/iProov/android/wiki/Upgrading-to-v12.x)
 
 ## Upgrading to earlier SDK versions
 
 For details on upgrading to earlier SDK versions, consult the following:
 
+- [Upgrading to SDK v11.x](https://github.com/iProov/android/wiki/Upgrading-to-v11.x)
 - [Upgrading to SDK v10.x](https://github.com/iProov/android/wiki/Upgrading-to-v10.x)
 - [Upgrading to SDK v9.x](https://github.com/iProov/android/wiki/Upgrading-to-v9.x)
 - [Upgrading to SDK v8.x](https://github.com/iProov/android/wiki/Upgrading-to-v8.x)
