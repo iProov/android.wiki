@@ -1,3 +1,43 @@
+## Known issues in SDK version (12.0.0 and 12.1.0)
+
+#### `IllegalAccessError` in minified release builds with AGP 9.1 or newer
+
+- **Affects:** iProov Android SDK when built with Android Gradle Plugin 9.1.0 or newer.
+- **Does not affect:** debug builds, or any build with `minifyEnabled false`.
+
+#### Symptom
+
+A release build compiles and installs normally, then crashes on the first call into the iProov SDK:
+
+```text
+java.lang.IllegalAccessError: Class kotlin.collections.<a> extended by class <b> is inaccessible
+```
+
+The obfuscated class names vary between builds. The crash does not reproduce in debug builds.
+
+#### Workaround
+
+Add this line to your app's `proguard-rules.pro`:
+
+```proguard
+-keepnames class kotlin.**Kt__*
+```
+
+This stops R8 from moving Kotlin standard library internals between packages. It does not disable shrinking or obfuscation: unused classes are still removed, and your own code is unaffected.
+
+#### Alternative for AGP 9.3 and newer
+
+If you prefer a Gradle-side setting, AGP 9.3 introduced an `optimization` block:
+
+```kotlin
+android {
+    optimization {
+        enable = true
+        packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+    }
+}
+```
+
 ## Known issues in SDK version (11.x)
 
 We are aware of an issue with Firebase Crashlytics Gradle plugin which will cause a build failure when `nativeUpdateSymbolsEnabled` is set to true. 
