@@ -1,4 +1,4 @@
-## Known issues in SDK version (12.0.0 and 12.1.0)
+## Known issues in SDK version (12.0.0 and 12.1.0) now FIXED in 12.1.1
 
 #### `IllegalAccessError` in minified release builds with AGP 9.1 or newer
 
