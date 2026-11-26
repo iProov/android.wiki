@@ -1,5 +1,7 @@
 There have been a number of breaking changes in this 12.0.0 release. Please read through this section to understand those changes and refer to the revised README.md.
 
+It is important to note that 12.1.1 fixed a crash in 12.0.0 and 12.1.0 described [here](https://github.com/iProov/android/wiki/Known-Issues)
+
 ### Changes to Api
 
 - The states `IProov.State.Success` and `IProov.State.Failure` have been simplified with the removal of the return frame, which was unused. This alters the signature of these two classes.
