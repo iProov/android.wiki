@@ -1,3 +1,29 @@
+## Known issues in current SDK versions (12.1.1 and earlier)
+
+### Express Liveness on unfolded foldable devices
+
+**Affects:** Express Liveness in iProov Android SDK 12.1.1 and earlier, on foldable devices such as the Google Pixel Fold and Pixel 10 Pro Fold, when the device is unfolded.
+
+**Does not affect:** Dynamic Liveness, which works on every screen and in every orientation of foldable devices (but see the note below).
+
+#### Symptom
+
+On the unfolded screen held upright, in its natural position, the user can usually complete a scan, but it is difficult, even when they follow the on-screen prompts to move closer.
+
+On the unfolded screen rotated by 90°, the user cannot complete a scan. A red bar may also appear down one side of the screen.
+
+#### Workaround
+
+The user does not have to use the rotated unfolded screen. We recommend they complete the scan on the external screen, which has the shape of a normal phone screen. Alternatively, they can use the unfolded screen held upright, in its natural position.
+
+A future release of the Android SDK will include a fix that improves this. As with Dynamic Liveness, we do not yet have enough data to say how well Express Liveness will perform on unfolded screens across large numbers of claims.
+
+### Note on Dynamic Liveness
+
+We do not yet have enough data to assess how well Dynamic Liveness performs on the large unfolded screen, where the brighter, larger display may affect the illumination of the face.
+
+If you are affected, or would like to know more, please contact support.
+
 ## Known issues in SDK version (12.0.0 and 12.1.0) now FIXED in 12.1.1
 
 #### `IllegalAccessError` in minified release builds with AGP 9.1 or newer
